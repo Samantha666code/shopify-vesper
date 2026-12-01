@@ -377,6 +377,18 @@ body.template-article #MainContent .shopify-section > div h3 {
   margin-top: 1.8em;
 }
 
+@media (min-width: 768px) {
+  body.template-blog #MainContent .shopify-section:has(> .v-news-card) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+  }
+
+  body.template-blog #MainContent .shopify-section:has(> .v-news-card) > :not(.v-news-card) {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 767px) {
   body.vesper-theme .v-page-hero {
     padding-block: 42px 48px;
