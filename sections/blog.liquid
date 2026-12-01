@@ -14,6 +14,11 @@
         column-gap: 22px;
       }
 
+      #shopify-section-{{ section.id }} > .v-news-card {
+        grid-column: auto;
+        min-width: 0;
+      }
+
       #shopify-section-{{ section.id }} > :not(.v-news-card) {
         grid-column: 1 / -1;
       }
