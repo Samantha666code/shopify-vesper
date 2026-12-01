@@ -5,6 +5,22 @@
   https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
 {% endcomment %}
 
+{% if blog.handle == 'news' %}
+  {% style %}
+    @media (min-width: 768px) {
+      #shopify-section-{{ section.id }} {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 22px;
+      }
+
+      #shopify-section-{{ section.id }} > :not(.v-news-card) {
+        grid-column: 1 / -1;
+      }
+    }
+  {% endstyle %}
+{% endif %}
+
 <h1>{{ blog.title }}</h1>
 
 {% paginate blog.articles by 5 %}
