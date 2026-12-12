@@ -1,0 +1,86 @@
+<style>
+.vsm-guide{--mr-bg:#0e1614;--mr-ink:#f7f9f6;--mr-sub:#c0cec7;--mr-accent:#c4f16a;--mr-stroke:#394642;--mr-hi:#192621;--mr-cta:#122007;--mr-font:Barlow,Arial,sans-serif;display:block;box-sizing:border-box;background:var(--mr-bg);color:var(--mr-ink);padding:clamp(24px,4vw,55px);text-align:left;overflow-wrap:anywhere;font:400 16px/1.5 var(--mr-font);letter-spacing:normal;isolation:isolate;border:1px solid var(--mr-stroke);border-radius:18px;margin:24px auto;max-width:1220px;width:100%;container-type:inline-size}
+.vsm-guide *,.vsm-guide *::before,.vsm-guide *::after{box-sizing:border-box}
+.vsm-guide .mr-wrap{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.45fr);gap:clamp(24px,4.8vw,70px);align-items:start}
+.vsm-guide .mr-head,.vsm-guide .mr-body,.vsm-guide .mr-option{min-width:0}
+.vsm-guide .mr-kicker{color:var(--mr-accent);display:flex;align-items:center;gap:10px;font:700 12px/1.45 var(--mr-font);text-transform:uppercase;letter-spacing:.14em}
+.vsm-guide .mr-kicker::before{content:"";width:24px;display:inline-block;border-top:2px solid currentColor}
+.vsm-guide .mr-head h2{color:var(--mr-ink);font:750 clamp(32px,3.6vw,49px)/1.03 "Barlow Condensed","Arial Narrow",Arial,sans-serif;letter-spacing:-.038em;text-transform:none;margin:15px 0 13px;padding:0;max-width:16ch;overflow-wrap:anywhere;text-wrap:balance}
+.vsm-guide p,.vsm-guide small{display:block;color:var(--mr-sub);font:400 16px/1.55 var(--mr-font);margin:0;padding:0;letter-spacing:normal;text-transform:none}
+.vsm-guide .mr-art{display:block;width:min(245px,82%);height:auto;margin-top:24px;color:var(--mr-accent)}
+.vsm-guide .mr-body{border-top:1px solid var(--mr-stroke)}
+.vsm-guide .mr-option{display:block;color:var(--mr-ink);background:transparent;border:0;border-bottom:1px solid var(--mr-stroke);margin:0;padding:0;border-radius:0}
+.vsm-guide .mr-option[open]{background:var(--mr-hi)}
+.vsm-guide .mr-option summary{cursor:pointer;list-style:none;appearance:none;padding:19px 12px;display:grid;grid-template-columns:26px minmax(0,1fr) 21px;align-items:center;gap:11px;min-height:62px;text-transform:none;letter-spacing:-.015em;color:var(--mr-ink);font:600 19px/1.32 var(--mr-font);margin:0;overflow-wrap:anywhere}
+.vsm-guide .mr-option summary::-webkit-details-marker{display:none}
+.vsm-guide .mr-option summary::after,.vsm-guide .mr-option summary::before{display:none}
+.vsm-guide .mr-option summary:hover,.vsm-guide .mr-option[open] summary{color:var(--mr-accent)}
+.vsm-guide .mr-num{color:var(--mr-accent);font:500 13px/1.4 ui-monospace,monospace;letter-spacing:.03em}
+.vsm-guide .mr-symbol{position:relative;display:block;height:18px;width:18px;color:var(--mr-accent)}
+.vsm-guide .mr-symbol::before,.vsm-guide .mr-symbol::after{content:"";position:absolute;top:8px;left:2px;background:currentColor;height:2px;width:14px}
+.vsm-guide .mr-symbol::after{transform:rotate(90deg)}
+.vsm-guide details[open] .mr-symbol::after{display:none}
+.vsm-guide .mr-answer{padding:0 22px 22px 49px}
+.vsm-guide .mr-links{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:15px}
+.vsm-guide a.mr-go{display:inline-flex;align-items:center;justify-content:space-between;gap:11px;max-width:100%;overflow-wrap:anywhere;font:600 15px/1.4 var(--mr-font);letter-spacing:0;text-transform:none;color:var(--mr-ink);background:transparent;min-height:44px;padding:7px 0;text-decoration:underline;text-underline-offset:4px;border:0;box-shadow:none;border-radius:0}
+.vsm-guide a.mr-go span{font:400 19px/1 Arial,sans-serif;flex:none}
+.vsm-guide a.mr-main{background:var(--mr-accent);color:var(--mr-cta);border-radius:9px;padding:12px 16px;text-decoration:none}
+.vsm-guide a.mr-go:hover{text-decoration:underline;text-underline-offset:4px}
+.vsm-guide a.mr-go:focus-visible,.vsm-guide .mr-option summary:focus-visible{outline:3px solid var(--mr-accent);outline-offset:3px}
+.vsm-guide small{font-size:14px;margin-top:10px}
+@container (max-width:680px){.vsm-guide .mr-wrap{display:block}.vsm-guide .mr-art{display:none}.vsm-guide .mr-body{margin-top:20px}}
+@media(max-width:780px){
+.vsm-guide{margin:16px auto;padding:24px 18px;border-radius:14px}
+.vsm-guide .mr-wrap{display:block}
+.vsm-guide .mr-head h2{max-width:25ch;font-size:32px}
+.vsm-guide .mr-art{display:none}
+.vsm-guide .mr-body{margin-top:19px}
+.vsm-guide .mr-option summary{font-size:17px;padding:16px 5px;grid-template-columns:22px minmax(0,1fr) 18px;gap:6px}
+.vsm-guide .mr-answer{padding:0 8px 19px 6px}
+.vsm-guide .mr-links{align-items:stretch;flex-direction:column;gap:6px}
+.vsm-guide a.mr-go{width:100%}
+}
+@media(forced-colors:active){.vsm-guide .mr-option summary,.vsm-guide a.mr-main{border:1px solid ButtonText}.vsm-guide .mr-symbol{forced-color-adjust:none;color:ButtonText}}
+</style>
+<section class="vsm-guide" aria-label="Vesper Robot / Mower guide">
+  <div class="mr-wrap">
+    <div class="mr-head"><span class="mr-kicker">Vesper Robot / Mower guide</span>
+      <h2>Which robot mower fits the job?</h2>
+      <p>Start with the work you do most often. Compare a mower, request a home demo or get advice on a more demanding site.</p>
+      <svg class="mr-art" aria-hidden="true" focusable="false" viewBox="0 0 264 102" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M4 88 C67 105 74 35 144 51 S220 67 260 29" opacity="0.26"/><path d="M4 83 C67 99 74 31 144 47 S220 61 260 26" opacity="0.34"/><path d="M4 78 C67 93 74 27 144 43 S220 55 260 23" opacity="0.42"/><path d="M4 73 C67 87 74 23 144 39 S220 49 260 20" opacity="0.50"/><path d="M4 68 C67 81 74 19 144 35 S220 43 260 17" opacity="0.58"/><path d="M4 63 C67 75 74 15 144 31 S220 37 260 14" opacity="0.66"/><path d="M4 58 C67 69 74 11 144 27 S220 31 260 11" opacity="0.74"/><path d="M4 53 C67 63 74 7 144 23 S220 25 260 8" opacity="0.82"/>
+<path d="M7 98c65 16 67-51 135-35s79 12 113-16" stroke-dasharray="2 5"/>
+<circle cx="145" cy="64" r="5" fill="currentColor" stroke="none"/><circle cx="145" cy="64" r="10" opacity=".42"/></svg>
+    </div>
+    <div class="mr-body">
+<details class="mr-option" name="mr-vesper-choice" open>
+<summary><span class="mr-num" aria-hidden="true">01</span><span>Regular mowing at home</span><span class="mr-symbol" aria-hidden="true"></span></summary>
+<div class="mr-answer"><p>For regular trims, take a look at the automatic TerraMow V600. If your lawn is split into sections, check the narrowest path and any gates between them.</p>
+<div class="mr-links"><a class="mr-go mr-main" href="https://www.vesperrobot.au/products/v600">Explore TerraMow V600<span aria-hidden="true">→</span></a><a class="mr-go" href="https://www.vesperrobot.au/pages/book-demo">Request a Melbourne home demo<span aria-hidden="true">→</span></a></div>
+</div></details>
+<details class="mr-option" name="mr-vesper-choice">
+<summary><span class="mr-num" aria-hidden="true">02</span><span>Slopes or rough ground</span><span class="mr-symbol" aria-hidden="true"></span></summary>
+<div class="mr-answer"><p>Both Mowrator S1 4WD options need an operator at the controls. Compare the wheel designs and check the slope, surface and space to turn before choosing one.</p>
+<div class="mr-links"><a class="mr-go mr-main" href="https://www.vesperrobot.au/products/vesper-s1-4wd-40">S1 Wide Wheel<span aria-hidden="true">→</span></a><a class="mr-go" href="https://www.vesperrobot.au/products/vesper-s1-4wd-50">S1 Grip Tread<span aria-hidden="true">→</span></a></div>
+</div></details>
+<details class="mr-option" name="mr-vesper-choice">
+<summary><span class="mr-num" aria-hidden="true">03</span><span>Commercial grounds or dealer enquiries</span><span class="mr-symbol" aria-hidden="true"></span></summary>
+<div class="mr-answer"><p>For a grounds maintenance job, tell us the area, terrain and mowing frequency. For a dealership enquiry, include your business name, service area and the models you’re interested in.</p>
+<div class="mr-links"><a class="mr-go mr-main" href="https://www.vesperrobot.au/pages/contact">Contact the Vesper team<span aria-hidden="true">→</span></a></div>
+</div></details>
+<details class="mr-option" name="mr-vesper-choice">
+<summary><span class="mr-num" aria-hidden="true">04</span><span>Farm, orchard or vineyard work with AgNova</span><span class="mr-symbol" aria-hidden="true"></span></summary>
+<div class="mr-answer"><p>For mowing between rows or a wider farm equipment project, use AgNova’s site assessment. Have your row spacing, access width and main task in mind.</p>
+<div class="mr-links"><a class="mr-go mr-main" href="https://agnovaaustralia.com/assessment/">Start a farm site brief at AgNova<span aria-hidden="true">→</span></a></div>
+<small>Review the brief, then send it from your own email app.</small></div></details>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Mower guide",
+  "tag": "div",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [],
+  "presets": [{ "name": "Mower guide" }]
+}
+{% endschema %}
