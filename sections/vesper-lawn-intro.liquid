@@ -1,0 +1,201 @@
+<style>
+.v-lawn{color:#111110;background:#f7f7f5}
+.v-lawn section{background:linear-gradient(90deg,#091308eb,transparent 88%),url({{ 'vl-hero.jpg' | asset_url }}) center/cover;color:white;padding:calc(56px + 6vw) 6vw 6vw;min-height:68vh;display:grid;align-content:center}
+.v-lawn h1,.v-lawn h2,.v-lawn h3{font-weight:500;letter-spacing:-.05em;line-height:1.04;margin:18px 0;color:inherit}
+.v-lawn h1{font-size:clamp(48px,6vw,108px)}.v-lawn h2{font-size:clamp(36px,4vw,74px)}.v-lawn h3{font-size:34px}
+.v-lawn p{max-width:445px;line-height:1.5;font-size:18px;margin-bottom:24px}
+.v-lawn a{color:inherit;text-decoration:underline;text-underline-offset:5px}
+.v-lawn .v-lawn-go{display:inline-block;background:#8de600;color:#111110;padding:15px 22px;border-radius:32px;margin:0 18px 16px 0;text-decoration:none;font-weight:600}
+.v-lawn aside,.v-lawn-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:36px 6vw}
+.v-lawn aside div{padding-left:14px;border-left:2px solid #8de600;font-size:14px}
+.v-lawn b{display:block;font-size:17px;margin-bottom:6px}
+.v-lawn-cards{grid-template-columns:1fr 1fr;padding-bottom:72px}
+.v-lawn article{background:linear-gradient(transparent,#08140bef),var(--photo) center/cover #354236;color:white;min-height:400px;display:flex;flex-direction:column;justify-content:end;padding:32px;border-radius:18px}
+@media(max-width:800px){.v-lawn aside{grid-template-columns:1fr 1fr}.v-lawn-cards{grid-template-columns:1fr}.v-lawn section{padding-top:225px;background-image:linear-gradient(transparent,#07180cf5 70%),url({{ 'vl-hero.jpg' | asset_url }});background-position:65% center}}
+</style>
+<div class="v-lawn">
+<section>
+<div>{{ section.settings.location | escape }}</div>
+<h1>{{ section.settings.title | escape }}<br>{{ section.settings.line | escape }}</h1>
+<p>{{ section.settings.body | escape }}</p>
+<div><a class="v-lawn-go" href="#v-lawns">{{ section.settings.find | escape }}</a><a href="{{ routes.root_url }}pages/book-demo">{{ section.settings.demo | escape }}</a></div>
+</section>
+<aside><div><b>{{ section.settings.benefit0 | escape }}</b>{{ section.settings.detail0 | escape }}</div>
+<div><b>{{ section.settings.benefit1 | escape }}</b>{{ section.settings.detail1 | escape }}</div>
+<div><b>{{ section.settings.benefit2 | escape }}</b>{{ section.settings.detail2 | escape }}</div>
+<div><b>{{ section.settings.benefit3 | escape }}</b>{{ section.settings.detail3 | escape }}</div>
+</aside><div id="v-lawns" style="padding:36px 6vw 0;scroll-margin-top:56px"><h2>{{ section.settings.question | escape }}</h2></div><div class="v-lawn-cards">
+<article style="--photo:url({{ 'vl-lawn.jpg' | asset_url }})"><h3>{{ section.settings.scene0 | escape }}</h3><p>{{ section.settings.description0 | escape }}</p><a href="{{ routes.root_url }}products/v600">{{ section.settings.link0 | escape }}</a></article>
+<article style="--photo:url({{ 'vl-garden.jpg' | asset_url }})"><h3>{{ section.settings.scene1 | escape }}</h3><p>{{ section.settings.description1 | escape }}</p><a href="{{ routes.root_url }}products/v1000">{{ section.settings.link1 | escape }}</a></article>
+<article style="--photo:url({{ 'vl-50.avif' | asset_url }})"><h3>{{ section.settings.scene2 | escape }}</h3><p>{{ section.settings.description2 | escape }}</p><a href="{{ routes.root_url }}products/vesper-s1-4wd-50">{{ section.settings.link2 | escape }}</a></article>
+<article style="--photo:url({{ 'vl-40.webp' | asset_url }})"><h3>{{ section.settings.scene3 | escape }}</h3><p>{{ section.settings.description3 | escape }}</p><a href="{{ routes.root_url }}products/vesper-s1-4wd-40">{{ section.settings.link3 | escape }}</a></article>
+</div></div>
+{% schema %}
+{
+  "name": "Vesper lawn guide",
+  "settings": [
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "MELBOURNE · AUSTRALIA"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your lawn."
+    },
+    {
+      "type": "text",
+      "id": "line",
+      "label": "Second line",
+      "default": "Your way to mow."
+    },
+    {
+      "type": "text",
+      "id": "body",
+      "label": "Introduction",
+      "default": "Vesper helps you choose between TerraMow robotic mowers and Mowrator remote-controlled mowers. Try one on your own lawn in Melbourne East."
+    },
+    {
+      "type": "text",
+      "id": "find",
+      "label": "Guide link",
+      "default": "Find your mower ↓"
+    },
+    {
+      "type": "text",
+      "id": "demo",
+      "label": "Demo link",
+      "default": "Book a free demo ↗"
+    },
+    {
+      "type": "text",
+      "id": "benefit0",
+      "label": "Benefit 1",
+      "default": "Melbourne team"
+    },
+    {
+      "type": "text",
+      "id": "detail0",
+      "label": "Detail 1",
+      "default": "Local advice and support"
+    },
+    {
+      "type": "text",
+      "id": "benefit1",
+      "label": "Benefit 2",
+      "default": "Free on-site demos"
+    },
+    {
+      "type": "text",
+      "id": "detail1",
+      "label": "Detail 2",
+      "default": "Melbourne East"
+    },
+    {
+      "type": "text",
+      "id": "benefit2",
+      "label": "Benefit 3",
+      "default": "Direct partnerships"
+    },
+    {
+      "type": "text",
+      "id": "detail2",
+      "label": "Detail 3",
+      "default": "TerraMow and Mowrator"
+    },
+    {
+      "type": "text",
+      "id": "benefit3",
+      "label": "Benefit 4",
+      "default": "Engineering experience"
+    },
+    {
+      "type": "text",
+      "id": "detail3",
+      "label": "Detail 4",
+      "default": "Drone and robotics R&D background"
+    },
+    {
+      "type": "text",
+      "id": "question",
+      "label": "Guide heading",
+      "default": "What’s your lawn like?"
+    },
+    {
+      "type": "text",
+      "id": "scene0",
+      "label": "Scene 1",
+      "default": "Small backyards"
+    },
+    {
+      "type": "text",
+      "id": "description0",
+      "label": "Description 1",
+      "default": "For compact gardens where you want routine mowing taken care of."
+    },
+    {
+      "type": "text",
+      "id": "link0",
+      "label": "Product link 1",
+      "default": "Explore TerraMow V600 →"
+    },
+    {
+      "type": "text",
+      "id": "scene1",
+      "label": "Scene 2",
+      "default": "Large properties"
+    },
+    {
+      "type": "text",
+      "id": "description1",
+      "label": "Description 2",
+      "default": "For open lawns, start by checking how much grass you need to cover."
+    },
+    {
+      "type": "text",
+      "id": "link1",
+      "label": "Product link 2",
+      "default": "Explore TerraMow V1000 →"
+    },
+    {
+      "type": "text",
+      "id": "scene2",
+      "label": "Scene 3",
+      "default": "Slopes & uneven ground"
+    },
+    {
+      "type": "text",
+      "id": "description2",
+      "label": "Description 3",
+      "default": "Explore remote control for sections that are awkward to mow on foot."
+    },
+    {
+      "type": "text",
+      "id": "link2",
+      "label": "Product link 3",
+      "default": "Explore Mowrator S1 4WD 50° →"
+    },
+    {
+      "type": "text",
+      "id": "scene3",
+      "label": "Scene 4",
+      "default": "Commercial grounds"
+    },
+    {
+      "type": "text",
+      "id": "description3",
+      "label": "Description 4",
+      "default": "Discuss your site, mowing schedule and service needs with our team."
+    },
+    {
+      "type": "text",
+      "id": "link3",
+      "label": "Product link 4",
+      "default": "Explore Mowrator S1 4WD 40° →"
+    }
+  ]
+}
+{% endschema %}
