@@ -78,7 +78,7 @@
   .vl-scene h3 { font-size: clamp(22px,1.75vw,32px); letter-spacing: -.04em; }
   .vl-photo { overflow: hidden; aspect-ratio: 4 / 5; background: #eeecea; border-radius: 12px; }
   .vl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 56%; }
-  .vl-scene:first-child .vl-photo img { scale: 4; transform-origin: 36% 55%; }
+  .vl-photo-v1000 img { object-position: 50% center; }
   .vl-caption { padding-top: 24px; flex: 1; display: flex; flex-direction: column; }
   .vl-caption p { margin: 12px 0 24px; color: #51524e; font-size: 16px; }
   .vl-caption .vl-link { font-size: 14px; line-height: 1.3; }
@@ -127,6 +127,7 @@
   @media (max-width: 560px) {
     .vl-scenes { grid-template-columns: 1fr; }
     .vl-photo { aspect-ratio: 1 / 1; }
+    .vl-photo-v1000 img { scale: 1.15; transform-origin: 50% 62%; }
     .vl-scene h3 { font-size: 28px; }
   }
   .vl-home .vl-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 700; margin-top: auto; border-top: 1px solid #dcded7; padding-top: 16px; }
@@ -205,26 +206,6 @@
     <div class="vl-scenes">
       <article class="vl-scene">
         <div class="vl-photo">
-          <img loading="lazy" src="{{ 'vl-lawn.jpg' | asset_url }}" alt="" width="800" height="450">
-        </div>
-        <div class="vl-caption">
-          <h3>{{ section.settings.scene0 | escape }}</h3>
-          <p>{{ section.settings.description0 | escape }}</p>
-          <a class="vl-link" href="{{ routes.root_url }}products/v600">{{ section.settings.link0 | escape }}</a>
-        </div>
-      </article>
-      <article class="vl-scene">
-        <div class="vl-photo">
-          <img loading="lazy" src="{{ 'vl-garden.jpg' | asset_url }}" alt="" width="800" height="450">
-        </div>
-        <div class="vl-caption">
-          <h3>{{ section.settings.scene1 | escape }}</h3>
-          <p>{{ section.settings.description1 | escape }}</p>
-          <a class="vl-link" href="{{ routes.root_url }}products/v1000">{{ section.settings.link1 | escape }}</a>
-        </div>
-      </article>
-      <article class="vl-scene">
-        <div class="vl-photo">
           <img loading="lazy" src="{{ 'vl-50.avif' | asset_url }}" alt="" width="800" height="450">
         </div>
         <div class="vl-caption">
@@ -241,6 +222,26 @@
           <h3>{{ section.settings.scene3 | escape }}</h3>
           <p>{{ section.settings.description3 | escape }}</p>
           <a class="vl-link" href="{{ routes.root_url }}products/vesper-s1-4wd-40">{{ section.settings.link3 | escape }}</a>
+        </div>
+      </article>
+      <article class="vl-scene">
+        <div class="vl-photo vl-photo-v1000">
+          <img loading="lazy" src="{{ 'vl-v1000-02.jpg' | asset_url }}" alt="" width="1800" height="1200">
+        </div>
+        <div class="vl-caption">
+          <h3>{{ section.settings.scene1 | escape }}</h3>
+          <p>{{ section.settings.description1 | escape }}</p>
+          <a class="vl-link" href="{{ routes.root_url }}products/v1000">{{ section.settings.link1 | escape }}</a>
+        </div>
+      </article>
+      <article class="vl-scene">
+        <div class="vl-photo">
+          <img loading="lazy" src="{{ 'vl-garden.jpg' | asset_url }}" alt="" width="877" height="1315">
+        </div>
+        <div class="vl-caption">
+          <h3>{{ section.settings.scene0 | escape }}</h3>
+          <p>{{ section.settings.description0 | escape }}</p>
+          <a class="vl-link" href="{{ routes.root_url }}products/v600">{{ section.settings.link0 | escape }}</a>
         </div>
       </article>
     </div>
