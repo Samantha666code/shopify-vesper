@@ -24,8 +24,8 @@
         "nav-about": {
           "type": "nav_link",
           "settings": {
-            "label": "About",
-            "link": "/pages/about-us"
+            "label": "User Stories",
+            "link": "#vl-stories"
           }
         },
         "nav-support": {
@@ -38,14 +38,14 @@
         "nav-news": {
           "type": "nav_link",
           "settings": {
-            "label": "News",
-            "link": "/blogs/news"
+            "label": "Explore",
+            "link": "#vl-explore"
           }
         },
         "nav-contact": {
           "type": "nav_link",
           "settings": {
-            "label": "Contact",
+            "label": "Dealers",
             "link": "/pages/contact"
           }
         }
@@ -59,8 +59,8 @@
       ],
       "custom_css": [],
       "settings": {
-        "cta_label": "",
-        "cta_link": "",
+        "cta_label": "Book a demo",
+        "cta_link": "#demo",
         "products_menu": "product"
       }
     }

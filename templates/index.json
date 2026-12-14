@@ -34,10 +34,10 @@
     "demo": {
       "type": "vesper-demo-form",
       "settings": {
-        "eyebrow": "In-Home Demo",
-        "heading": "Want to See If It Works In Your Home?",
-        "body": "Book an in-home demo and see how the robot performs in your actual yard, pool, or floors.",
-        "bullets": "Free for Melbourne East area\nNo commitment required\nExpert visits your home",
+        "eyebrow": "Free on-site demo · Melbourne East",
+        "heading": "Try it on your own lawn.",
+        "body": "Our founder’s background in drone and robotics R&D helps us assess your site. See how a mower handles your gates, edges and slopes during a free visit.",
+        "bullets": "Free in Melbourne East\nNo commitment required\nPersonal advice from our local team",
         "form_success": "Thanks! Your demo request has been received. We'll contact you within one business day.",
         "submit_label": "REQUEST MY FREE DEMO"
       }
@@ -105,7 +105,8 @@
       "settings": {
         "eyebrow": "Products",
         "heading": "Don't Choose From a Screen. See It Work."
-      }
+      },
+      "disabled": true
     },
     "news": {
       "type": "vesper-home-news",
@@ -120,7 +121,8 @@
         "read_more_label": "Read story",
         "empty_heading": "News and updates are on the way.",
         "empty_text": "Publish your first post in the News blog to feature stories, product updates and field reports here."
-      }
+      },
+      "disabled": true
     },
     "problem": {
       "type": "vesper-problem",
@@ -155,7 +157,8 @@
       "settings": {
         "eyebrow": "The Problem",
         "heading": "Choosing a Robot Shouldn't Require a Research Project."
-      }
+      },
+      "disabled": true
     },
     "demonstrations": {
       "type": "vesper-demonstrations",
@@ -167,7 +170,8 @@
         "button_link": "https://www.vesperrobot.au/pages/book-demo",
         "image_alt": "Vesper robot in action",
         "image_position": "30% center"
-      }
+      },
+      "disabled": true
     },
     "why": {
       "type": "vesper-why",
@@ -213,7 +217,8 @@
         "body": "We understand the technology from the inside — and we explain it in a way that helps you make the right decision for your home.",
         "button_label": "BOOK FREE DEMO",
         "button_link": "https://www.vesperrobot.au/pages/book-demo"
-      }
+      },
+      "disabled": true
     },
     "1791268772f7af4e36": {
       "type": "_blocks",
@@ -256,7 +261,8 @@
         "ai_gen_block_5c9cab1_dqmtLR"
       ],
       "name": "Feature",
-      "settings": {}
+      "settings": {},
+      "disabled": true
     },
     "process": {
       "type": "vesper-process",
@@ -299,7 +305,8 @@
       "settings": {
         "eyebrow": "Process",
         "heading": "See It. Ask. Try. Decide."
-      }
+      },
+      "disabled": true
     },
     "faq": {
       "type": "vesper-faq",
@@ -366,7 +373,8 @@
       "settings": {
         "eyebrow": "FAQ",
         "heading": "Common Questions."
-      }
+      },
+      "disabled": true
     },
     "cta": {
       "type": "vesper-cta",
@@ -377,7 +385,8 @@
         "primary_link": "https://www.vesperrobot.au/pages/book-demo",
         "secondary_label": "Visit Us in Melbourne East",
         "secondary_link": "#"
-      }
+      },
+      "disabled": true
     },
     "lawn_intro": {
       "type": "vesper-lawn-intro",
