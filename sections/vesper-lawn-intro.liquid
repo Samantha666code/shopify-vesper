@@ -73,24 +73,67 @@
   .vl-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 38px; }
   .vl-heading p { max-width: 35ch; }
   .vl-scenes, .vl-columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(18px,2vw,36px); }
-  .vl-scene { overflow: hidden; background: white; border-radius: 14px; display: flex; flex-direction: column; }
-  .vl-photo { overflow: hidden; aspect-ratio: 1.78; background: #eeecea; }
-  .vl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 57%; }
-  .vl-shot-product { background: linear-gradient(135deg,#edece7,#dadcd3); }
-  .vl-shot-product img { object-fit: contain; }
-  .vl-caption { padding: clamp(22px,2.3vw,40px); flex: 1; display: flex; flex-direction: column; }
-  .vl-caption p { margin: 14px 0 24px; color: #51524e; max-width: 56ch; }
+  .vl-scenes { grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(14px,1.5vw,26px); }
+  .vl-scene { display: flex; flex-direction: column; min-width: 0; }
+  .vl-scene h3 { font-size: clamp(22px,1.75vw,32px); letter-spacing: -.04em; }
+  .vl-photo { overflow: hidden; aspect-ratio: 4 / 5; background: #eeecea; border-radius: 12px; }
+  .vl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 56%; }
+  .vl-scene:first-child .vl-photo img { scale: 4; transform-origin: 36% 55%; }
+  .vl-caption { padding-top: 24px; flex: 1; display: flex; flex-direction: column; }
+  .vl-caption p { margin: 12px 0 24px; color: #51524e; font-size: 16px; }
+  .vl-caption .vl-link { font-size: 14px; line-height: 1.3; }
+  .vl-caption .vl-link::after { width: 30px; height: 30px; }
+  @media (max-width: 1140px) {
+    .vl-scenes { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 40px 20px; }
+  }
+  .vl-stage {
+    --accent: #8de600;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #131912;
+    color: #fff;
+  }
+  .vl-stage-light { background: #e8e9df; color: #111110; --accent: #365b26; }
+  .vl-visual { position: relative; min-height: 640px; overflow: hidden; }
+  .vl-visual img { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; }
+  .vl-visual img + img { opacity: 0; }
+  .vl-stage:has(details:last-of-type[open]) .vl-visual img + img { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .vl-visual img + img { transition: opacity .35s ease; }
+  }
+  .vl-stage-light .vl-visual { order: 2; }
+  .vl-story { align-self: center; padding: clamp(50px,6vw,110px) 5vw; }
+  .vl-story .vl-kicker { color: var(--accent); }
+  .vl-story h2 { max-width: 14ch; font-size: clamp(38px,4.7vw,90px); }
+  .vl-story .vl-data { display: flex; align-items: center; gap: 18px; margin: 34px 0; }
+  .vl-data b { color: var(--accent); font-size: clamp(62px,5.6vw,108px); line-height: 1; letter-spacing: -.07em; white-space: nowrap; }
+  .vl-data span { font-size: 17px; max-width: 19ch; line-height: 1.35; }
+  .vl-story details { border-top: 1px solid currentColor; border-color: color-mix(in srgb,currentColor 24%, transparent); }
+  .vl-story summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 650; font-size: 18px; padding: 16px 0; list-style: none; }
+  .vl-story summary::-webkit-details-marker { display: none; }
+  .vl-story summary::after { content: "+"; font-size: 24px; line-height: 1; color: var(--accent); }
+  .vl-story details[open] summary::after { content: "−"; }
+  .vl-story details p { margin: 0 0 20px; max-width: 46ch; font-size: 16px; }
+  .vl-story .vl-actions { margin-top: 28px; }
+  .vl-stage-light .vl-button { background: #131912; color: white; }
+  .vl-stage-light .vl-button:hover { background: #365b26; }
+  .vl-stories .vl-link { padding: 26px 0; font-size: clamp(18px,1.65vw,28px); }
+  @media (max-width: 900px) {
+    .vl-stage { grid-template-columns: 1fr; }
+    .vl-stage-light .vl-visual { order: 0; }
+    .vl-visual { min-height: 0; aspect-ratio: 1.15; }
+    .vl-story { padding: 42px var(--gutter) 54px; }
+  }
+  @media (max-width: 560px) {
+    .vl-scenes { grid-template-columns: 1fr; }
+    .vl-photo { aspect-ratio: 1 / 1; }
+    .vl-scene h3 { font-size: 28px; }
+  }
   .vl-home .vl-link { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 700; margin-top: auto; border-top: 1px solid #dcded7; padding-top: 16px; }
   .vl-link::after { content: "↗"; display: grid; place-items: center; background: var(--lime); color: var(--ink); width: 36px; height: 36px; border-radius: 50%; flex: none; }
   .vl-home .vl-link:hover::after { background: var(--ink); color: white; }
-  .vl-tech { background: #eeecea; align-items: center; gap: 6vw; }
-  .vl-tech img { width: 100%; height: clamp(410px,42vw,650px); object-fit: cover; border-radius: 12px; }
-  .vl-tech h2 { margin-bottom: 30px; }
-  .vl-tech details { border-top: 1px solid #c7c7bf; }
-  .vl-tech summary { cursor: pointer; padding: 20px 0; font-weight: 700; font-size: 19px; }
-  .vl-tech details p { margin-bottom: 20px; max-width: 50ch; }
   .vl-stories h2 { margin-bottom: 28px; }
-  .vl-stories .vl-link { margin: 0; padding-block: 22px; }
+  .vl-stories .vl-link { margin: 0; }
 
 
   @media (prefers-reduced-motion: no-preference) {
@@ -114,8 +157,7 @@
     .vl-benefits { gap: 16px 10px; padding: 14px 0; font-size: 14px; }
     .vl-benefits div { padding-left: 9px; }
     .vl-benefits span { font-size: 12px; }
-    .vl-scenes, .vl-columns { grid-template-columns: 1fr; }
-    .vl-tech img { height: 65vw; }
+    .vl-columns { grid-template-columns: 1fr; }
     .vl-heading { margin-bottom: 24px; }
   }
 </style>
@@ -182,7 +224,7 @@
         </div>
       </article>
       <article class="vl-scene">
-        <div class="vl-photo vl-shot-product">
+        <div class="vl-photo">
           <img loading="lazy" src="{{ 'vl-50.avif' | asset_url }}" alt="" width="800" height="450">
         </div>
         <div class="vl-caption">
@@ -192,7 +234,7 @@
         </div>
       </article>
       <article class="vl-scene">
-        <div class="vl-photo vl-shot-product">
+        <div class="vl-photo">
           <img loading="lazy" src="{{ 'vl-40.webp' | asset_url }}" alt="" width="800" height="450">
         </div>
         <div class="vl-caption">
@@ -204,23 +246,57 @@
     </div>
   </section>
 
-  <section class="vl-tech vl-pad vl-columns" id="vl-explore">
-    <img loading="lazy" src="{{ 'vl-hero.jpg' | asset_url }}" width="800" height="900" alt="TerraMow">
-    <div>
-      <p class="vl-kicker">{{ section.settings.tech_label | escape }}</p>
-      <h2>{{ section.settings.tech_title | escape }}</h2>
-      <details open>
-        <summary>{{ section.settings.feature0 | escape }}</summary>
-        <p>{{ section.settings.explanation0 | escape }}</p>
+  <section class="vl-stage vl-stage-light" id="vl-explore">
+    <div class="vl-visual">
+      <img loading="lazy" src="{{ 'vl-hero.jpg' | asset_url }}" alt="TerraMow V Series" width="800" height="1000">
+      <img loading="lazy" src="{{ 'vl-garden.jpg' | asset_url }}" alt="" width="800" height="1000">
+    </div>
+    <div class="vl-story">
+      <p class="vl-kicker">{{ section.settings.range0 | escape }}</p>
+      <h2>{{ section.settings.heading0 | escape }}</h2>
+      <div class="vl-data">
+        <b>{{ section.settings.metric0 | escape }}</b>
+        <span>{{ section.settings.unit0 | escape }}</span>
+      </div>
+      <details name="vl-{{ section.id }}-0" open>
+        <summary>{{ section.settings.topic00 | escape }}</summary>
+        <p>{{ section.settings.copy00 | escape }}</p>
       </details>
-      <details>
-        <summary>{{ section.settings.feature1 | escape }}</summary>
-        <p>{{ section.settings.explanation1 | escape }}</p>
+      <details name="vl-{{ section.id }}-0">
+        <summary>{{ section.settings.topic01 | escape }}</summary>
+        <p>{{ section.settings.copy01 | escape }}</p>
       </details>
-      <details>
-        <summary>{{ section.settings.feature2 | escape }}</summary>
-        <p>{{ section.settings.explanation2 | escape }}</p>
+      <div class="vl-actions">
+        <a class="vl-button vl-primary" href="{{ routes.root_url }}products/v600">V600 ↗</a>
+        <a class="vl-button vl-primary" href="{{ routes.root_url }}products/v1000">V1000 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="vl-stage">
+    <div class="vl-visual">
+      <img loading="lazy" src="{{ 'vl-50.avif' | asset_url }}" alt="Mowrator S1 4WD" width="800" height="1000">
+      <img loading="lazy" src="{{ 'vl-40.webp' | asset_url }}" alt="" width="800" height="1000">
+    </div>
+    <div class="vl-story">
+      <p class="vl-kicker">{{ section.settings.range1 | escape }}</p>
+      <h2>{{ section.settings.heading1 | escape }}</h2>
+      <div class="vl-data">
+        <b>{{ section.settings.metric1 | escape }}</b>
+        <span>{{ section.settings.unit1 | escape }}</span>
+      </div>
+      <details name="vl-{{ section.id }}-1" open>
+        <summary>{{ section.settings.topic10 | escape }}</summary>
+        <p>{{ section.settings.copy10 | escape }}</p>
       </details>
+      <details name="vl-{{ section.id }}-1">
+        <summary>{{ section.settings.topic11 | escape }}</summary>
+        <p>{{ section.settings.copy11 | escape }}</p>
+      </details>
+      <div class="vl-actions">
+        <a class="vl-button vl-primary" href="{{ routes.root_url }}products/vesper-s1-4wd-50">S1 50° ↗</a>
+        <a class="vl-button vl-primary" href="{{ routes.root_url }}products/vesper-s1-4wd-40">S1 40° ↗</a>
+      </div>
     </div>
   </section>
 
@@ -350,7 +426,7 @@
       "type": "textarea",
       "id": "description0",
       "label": "Advice 1",
-      "default": "For a garden with flower beds and narrow paths, start with the V600. Its cameras help it find the lawn and work around obstacles during regular trims."
+      "default": "For regular trims around garden beds and compact lawns, let the V600 follow a mowing schedule."
     },
     {
       "type": "text",
@@ -368,7 +444,7 @@
       "type": "textarea",
       "id": "description1",
       "label": "Advice 2",
-      "default": "For a larger area of connected lawn, explore the V1000. It maps the mowing area without a perimeter wire. Check the grass area separately from the total block size."
+      "default": "Map connected lawns with the V1000. Use the grass area, rather than the size of your whole block, to plan coverage."
     },
     {
       "type": "text",
@@ -380,19 +456,19 @@
       "type": "text",
       "id": "scene2",
       "label": "Property 3",
-      "default": "Slopes & uneven ground"
+      "default": "Sloping blocks"
     },
     {
       "type": "textarea",
       "id": "description2",
       "label": "Advice 3",
-      "default": "For banks and changing gradients, the S1 lets you steer remotely. Ask us to assess the steepest section, surface and turning space before you choose."
+      "default": "Steer the grip-tread S1 from a distance on steep banks. Ask us to check the grade and ground conditions."
     },
     {
       "type": "text",
       "id": "link2",
       "label": "Model 3",
-      "default": "Mowrator S1 4WD 50° · 119%"
+      "default": "S1 4WD 50° · 119%"
     },
     {
       "type": "text",
@@ -404,61 +480,13 @@
       "type": "textarea",
       "id": "description3",
       "label": "Advice 4",
-      "default": "For maintained grounds with trees, paths or separate work areas, explore the wide-wheel S1. Talk to us about site access, run time and your mowing schedule."
+      "default": "Guide the wide-wheel S1 around paths and trees. Check site access and daily workload with our team."
     },
     {
       "type": "text",
       "id": "link3",
       "label": "Model 4",
-      "default": "Mowrator S1 4WD 40° · 85%"
-    },
-    {
-      "type": "text",
-      "id": "tech_label",
-      "label": "Technology label",
-      "default": "Mowing technology"
-    },
-    {
-      "type": "text",
-      "id": "tech_title",
-      "label": "Technology heading",
-      "default": "How much do you want to steer?"
-    },
-    {
-      "type": "text",
-      "id": "feature0",
-      "label": "Feature 1",
-      "default": "Set a mowing routine"
-    },
-    {
-      "type": "textarea",
-      "id": "explanation0",
-      "label": "Explanation 1",
-      "default": "TerraMow uses cameras to identify the lawn and plan a route. Once your garden is mapped, you can schedule regular cuts and let the mower handle the passes."
-    },
-    {
-      "type": "text",
-      "id": "feature1",
-      "label": "Feature 2",
-      "default": "Take control from a distance"
-    },
-    {
-      "type": "textarea",
-      "id": "explanation1",
-      "label": "Explanation 2",
-      "default": "With Mowrator, you choose the direction and pace from a handheld remote. Four-wheel drive helps maintain traction as the ground changes."
-    },
-    {
-      "type": "text",
-      "id": "feature2",
-      "label": "Feature 3",
-      "default": "Check your site with Vesper"
-    },
-    {
-      "type": "textarea",
-      "id": "explanation2",
-      "label": "Explanation 3",
-      "default": "Bring a photo of your trickiest corner and the width of your narrowest gate. Our Melbourne team can help you work out which mower can reach each part of the lawn."
+      "default": "S1 4WD 40° · 85%"
     },
     {
       "type": "text",
@@ -470,7 +498,7 @@
       "type": "text",
       "id": "review_title",
       "label": "Reviews heading",
-      "default": "TerraMow in real gardens"
+      "default": "See TerraMow at work"
     },
     {
       "type": "text",
@@ -483,6 +511,102 @@
       "id": "video2",
       "label": "Second review",
       "default": "Watch TechMagnet"
+    },
+    {
+      "id": "range0",
+      "label": "Series 1",
+      "type": "text",
+      "default": "TerraMow V Series"
+    },
+    {
+      "id": "heading0",
+      "label": "Headline 1",
+      "type": "text",
+      "default": "A lawn map made by sight."
+    },
+    {
+      "id": "metric0",
+      "label": "Key figure 1",
+      "type": "text",
+      "default": "3"
+    },
+    {
+      "id": "unit0",
+      "label": "Figure caption 1",
+      "type": "text",
+      "default": "cameras working together"
+    },
+    {
+      "id": "topic00",
+      "label": "TerraMow V Series feature 1",
+      "type": "text",
+      "default": "Skip the boundary wire"
+    },
+    {
+      "id": "copy00",
+      "label": "TerraMow V Series detail 1",
+      "type": "textarea",
+      "default": "TerraVision 2.0 uses three cameras to recognise grass and trace the lawn as the mower maps your garden. There’s no perimeter cable to bury or RTK antenna to install."
+    },
+    {
+      "id": "topic01",
+      "label": "TerraMow V Series feature 2",
+      "type": "text",
+      "default": "Set a routine for the week"
+    },
+    {
+      "id": "copy01",
+      "label": "TerraMow V Series detail 2",
+      "type": "textarea",
+      "default": "Choose mowing times in the app. The mower follows the mapped area and uses its cameras to spot obstacles along the way."
+    },
+    {
+      "id": "range1",
+      "label": "Series 2",
+      "type": "text",
+      "default": "Mowrator S1 4WD"
+    },
+    {
+      "id": "heading1",
+      "label": "Headline 2",
+      "type": "text",
+      "default": "Take on the bank by remote."
+    },
+    {
+      "id": "metric1",
+      "label": "Key figure 2",
+      "type": "text",
+      "default": "53 cm"
+    },
+    {
+      "id": "unit1",
+      "label": "Figure caption 2",
+      "type": "text",
+      "default": "cutting width per pass"
+    },
+    {
+      "id": "topic10",
+      "label": "Mowrator S1 4WD feature 1",
+      "type": "text",
+      "default": "Four driven wheels on slopes"
+    },
+    {
+      "id": "copy10",
+      "label": "Mowrator S1 4WD detail 1",
+      "type": "textarea",
+      "default": "Drive goes to all four wheels for traction on inclines. Mowrator rates the grip-tread model up to 50° and the wide-wheel model up to 40°. Actual suitability depends on the surface and conditions."
+    },
+    {
+      "id": "topic11",
+      "label": "Mowrator S1 4WD feature 2",
+      "type": "text",
+      "default": "Steer each pass yourself"
+    },
+    {
+      "id": "copy11",
+      "label": "Mowrator S1 4WD detail 2",
+      "type": "textarea",
+      "default": "Use the handheld remote to choose your line around trees and on banks. The 53 cm deck cuts a broad strip while you steer from a distance."
     }
   ]
 }
