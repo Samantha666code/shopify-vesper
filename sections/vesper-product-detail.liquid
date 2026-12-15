@@ -300,7 +300,14 @@
             <div class="vpd-category">
               <a href="/pages/products-solutions?category={{ vpd_category_id }}">{{ vpd_category_name }}</a>
             </div>
-            <h1 class="vpd-title">{{ vpd_code }} {{ vpd_name }}</h1>
+            {%- liquid
+              assign detail_title = vpd_code | append: ' ' | append: vpd_name | strip
+              case product.handle
+                when 'vesper-s1-4wd-50', 'vesper-s1-4wd-40', 'v1000', 'v600'
+                  assign detail_title = product.title | default: detail_title
+              endcase
+            -%}
+            <h1 class="vpd-title">{{ detail_title | escape }}</h1>
             <p class="vpd-tagline">{{ vpd_tagline }}</p>
 
             <div class="vpd-feature-badges">
