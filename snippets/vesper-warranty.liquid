@@ -1,0 +1,32 @@
+{%- comment -%}
+  Use the current product term for new purchases. Cart lines display their
+  saved value so a later catalogue edit cannot change an existing quote.
+{%- endcomment -%}
+{%- liquid
+  assign label = 'warranty.label' | t
+  if placement == 'cart'
+    assign term = item.properties.Warranty | strip
+  else
+    assign term = product.metafields.custom.warranty.value | strip
+  endif
+-%}
+
+{%- if term != blank -%}
+  {%- case placement -%}
+    {%- when 'price', 'cart' -%}
+      {%- if placement == 'price' -%}
+        <input type="hidden" data-warranty-period value="{{ term | escape }}">
+        {%- assign benefit_class = 'vpd-creator-benefit' -%}
+      {%- else -%}
+        {%- assign benefit_class = 'v-cart-line__benefit' -%}
+      {%- endif -%}
+      <p class="{{ benefit_class }}">
+        {% render 'vesper-icons', icon: 'check' %}
+        <span>{{ label | escape }}: {{ term | escape }}</span>
+      </p>
+    {%- when 'spec' -%}
+      <tr><th>{{ label | escape }}</th><td>{{ term | escape }}</td></tr>
+    {%- when 'inline' -%}
+      <span>{{ label | escape }}: {{ term | escape }}</span>
+  {%- endcase -%}
+{%- endif -%}
