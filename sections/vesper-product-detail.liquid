@@ -382,7 +382,7 @@
               <form
                 data-product-form
                 class="vpd-form"
-                {% if product.handle == 'v600' or product.handle == 'v1000' %}data-creator-warranty-eligible="true"{% endif %}
+                {% if product.handle == 'v600' or product.handle == 'v1000' %}data-creator-eligible="true"{% endif %}
               >
                 <div class="vpd-price-section">
                   <span class="vpd-price-current" data-variant-price>{{ vpd_variant.price | money_with_currency }}</span>
@@ -394,12 +394,7 @@
                   </span>
                 </div>
 
-                {%- if product.handle == 'v600' or product.handle == 'v1000' -%}
-                  <p class="vpd-creator-benefit" data-creator-warranty-benefit hidden>
-                    {%- render 'vesper-icons', icon: 'check' -%}
-                    <span>{{ 'creator_offer.warranty_included' | t }}</span>
-                  </p>
-                {%- endif -%}
+                {% render 'vesper-warranty', product: product, placement: 'price' %}
 
                 {%- unless vpd_variant.available -%}
                   <div class="vpd-out-of-stock">

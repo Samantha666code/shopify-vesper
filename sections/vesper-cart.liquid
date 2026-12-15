@@ -38,15 +38,7 @@
                       <p class="v-cart-line__variant">{{ item.variant.title }}</p>
                     {%- endunless -%}
 
-                    {%- assign creator_property_name = 'creator_offer.property_name' | t -%}
-                    {%- assign creator_warranty = item.properties[creator_property_name] -%}
-                    {%- assign creator_warranty_text = 'creator_offer.warranty_included' | t -%}
-                    {%- if creator_warranty == creator_warranty_text -%}
-                      <p class="v-cart-line__benefit">
-                        {% render 'vesper-icons', icon: 'check' %}
-                        <span>{{ creator_warranty }}</span>
-                      </p>
-                    {%- endif -%}
+                    {% render 'vesper-warranty', item: item, placement: 'cart' %}
 
                     <p class="v-cart-page__unit-price">{{ item.final_price | money_with_currency }}</p>
                   </div>

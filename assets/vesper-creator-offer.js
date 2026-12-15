@@ -3,8 +3,6 @@
 
   var script = document.currentScript;
   var creatorOffers = JSON.parse((script && script.dataset.creatorOffers) || '{}');
-  var propertyName = script ? script.dataset.propertyName || 'Creator benefit' : 'Creator benefit';
-  var propertyValue = script ? script.dataset.propertyValue || '3-Year Warranty Included' : '3-Year Warranty Included';
   var storageDays = script ? parseInt(script.dataset.storageDays || '30', 10) : 30;
   var storageKey = 'vesper_creator_offer_v1';
   var cookieName = 'vesper_creator_offer';
@@ -102,41 +100,21 @@
   }
 
   function propertiesForForm(form) {
-    if (!form || form.dataset.creatorWarrantyEligible !== 'true') return undefined;
+    if (!form || form.dataset.creatorEligible !== 'true') return undefined;
 
     var offer = readActiveOffer();
     if (!offer) return undefined;
 
     var properties = {};
-    properties[propertyName] = propertyValue;
     properties._creator_attribution_id = offer.attributionId;
     properties._creator_offer_code = creatorOffers[offer.attributionId];
     return properties;
   }
 
-  function getWarrantyValue(properties) {
-    if (!properties || properties[propertyName] !== propertyValue) return '';
-    return properties[propertyName];
-  }
-
-  function renderBenefits() {
-    var active = isActive();
-    document.querySelectorAll('[data-creator-warranty-benefit]').forEach(function (element) {
-      element.hidden = !active;
-    });
-  }
-
   captureOffer();
 
   window.VesperCreatorOffer = {
-    getWarrantyValue: getWarrantyValue,
     isActive: isActive,
     propertiesForForm: propertiesForForm,
   };
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderBenefits);
-  } else {
-    renderBenefits();
-  }
 })();

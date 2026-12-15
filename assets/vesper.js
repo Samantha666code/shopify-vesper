@@ -606,6 +606,8 @@
     },
 
     linesHtml: function (cart) {
+      var drawer = document.getElementById('vesper-cart-drawer');
+      var warrantyLabel = (drawer && drawer.dataset.warrantyLabel) || 'Warranty';
       if (!cart.items.length) {
         return (
           '<div class="v-cart-empty">' +
@@ -620,9 +622,7 @@
         '<ul class="v-cart-lines">' +
         cart.items
           .map(function (item) {
-            var warrantyValue = window.VesperCreatorOffer
-              ? window.VesperCreatorOffer.getWarrantyValue(item.properties)
-              : '';
+            var warrantyValue = item.properties && item.properties.Warranty;
 
             return (
               '<li class="v-cart-line">' +
@@ -633,7 +633,7 @@
                 ? '<p class="v-cart-line__variant">' + escapeHtml(item.variant_title) + '</p>'
                 : '') +
               (warrantyValue
-                ? '<p class="v-cart-line__benefit">' + icon('check') + '<span>' + escapeHtml(warrantyValue) + '</span></p>'
+                ? '<p class="v-cart-line__benefit">' + icon('check') + '<span>' + escapeHtml(warrantyLabel) + ': ' + escapeHtml(warrantyValue) + '</span></p>'
                 : '') +
               '<div data-qty>' +
               '<div class="v-qty">' +
@@ -682,6 +682,13 @@
       var properties = window.VesperCreatorOffer
         ? window.VesperCreatorOffer.propertiesForForm(form)
         : undefined;
+
+      // Snapshot the displayed term on the order line, including at checkout.
+      var warranty = form.querySelector('[data-warranty-period]');
+      if (warranty && warranty.value.trim()) {
+        properties = properties || {};
+        properties.Warranty = warranty.value.trim();
+      }
 
       Cart.add(variantInput.value, quantityInput ? parseInt(quantityInput.value, 10) || 1 : 1, properties).then(function () {
         openDrawer('vesper-cart-drawer');

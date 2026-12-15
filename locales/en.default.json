@@ -19,9 +19,9 @@
     "update": "Update",
     "remove": "Remove"
   },
-  "creator_offer": {
-    "property_name": "Creator benefit",
-    "warranty_included": "3-Year Warranty Included"
+  "warranty": {
+    "label": "Warranty",
+    "period_guidance": "Check the product page for the warranty period. For coverage at the time of purchase, refer to your order details or contact us with the model name or your order number."
   },
   "customers": {
     "login": {

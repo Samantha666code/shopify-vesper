@@ -140,6 +140,7 @@ Quick guide=1
                   <tr><th>{{ kv | first | escape }}</th><td>{{ kv | last | escape }}</td></tr>
                 {%- endif -%}
               {%- endfor -%}
+              {% render 'vesper-warranty', product: product, placement: 'spec' %}
             </tbody>
           </table>
         </div>
@@ -190,11 +191,11 @@ Quick guide=1
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>What comes in the box, and what warranty applies?</span>
+          <span>What comes in the box?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">The box contains the robotic mower, the base station and its garage, the power adapter, 9 blades with blade screws, the mounting screws, a hex key, the user manual and a quick guide. Free shipping, 30-day returns and a 3-year warranty are included.</p>
+          <p class="vpd-faq-answer">The box contains the robotic mower, the base station and its garage, the power adapter, 9 blades with blade screws, the mounting screws, a hex key, the user manual and a quick guide. Free shipping and 30-day returns are included. {% render 'vesper-warranty', product: product, placement: 'inline' %}</p>
         </div>
       </div>
     </div>

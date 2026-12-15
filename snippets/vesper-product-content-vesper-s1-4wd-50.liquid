@@ -36,7 +36,6 @@ Remote Control=DJI-grade, 5ms response, 400m range
 Safety=4 ultrasonic sensors + front bumper, tilt/roll auto-stop
 Vacuum Suction=931 CFM, 70 L collection bag
 Modes=Discharge, Mulch, Bag, Leaf Shredding Vacuum
-Warranty=24-month (main unit, remote, battery)
 {%- endcapture -%}
 
 <section class="vpd-section" id="overview" data-reveal>
@@ -94,7 +93,7 @@ Warranty=24-month (main unit, remote, battery)
         </div>
         <div class="vpd-learn-card__body">
           <h3 class="vpd-learn-card__title">Local AU Support</h3>
-          <p class="vpd-learn-card__desc">Local repair hubs in NSW and Victoria, 2-year warranty on the main unit, remote, and battery, and 30-day return policy. Vesper AU is engineered by former DJI experts and supported by a local team that responds within 2 business days.</p>
+          <p class="vpd-learn-card__desc">Local repair hubs in NSW and Victoria and a 30-day return policy. Vesper AU is engineered by former DJI experts and supported by a local team that responds within 2 business days.</p>
         </div>
       </article>
     </div>
@@ -150,6 +149,7 @@ Warranty=24-month (main unit, remote, battery)
                   <tr><th>{{ kv | first | escape }}</th><td>{{ kv | last | escape }}</td></tr>
                 {%- endif -%}
               {%- endfor -%}
+              {% render 'vesper-warranty', product: product, placement: 'spec' %}
             </tbody>
           </table>
         </div>
