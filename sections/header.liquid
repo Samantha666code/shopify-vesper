@@ -15,6 +15,38 @@
   assign products_menu = linklists[section.settings.products_menu]
 -%}
 
+{%- comment -%}
+  Share the same labels on desktop and mobile. Shopify product links expose
+  the product directly. Pasted product URLs need a lookup by handle.
+{%- endcomment -%}
+{%- capture product_menu_items -%}
+  {%- for link in products_menu.links -%}
+    {%- liquid
+      assign menu_title = link.title
+      assign menu_product = nil
+      assign menu_handle = ''
+      if link.type == 'product_link'
+        assign menu_product = link.object
+        assign menu_handle = menu_product.handle
+      elsif link.type == 'http_link'
+        assign menu_path = link.url | split: '?' | first | split: '#' | first
+        if menu_path contains '/products/'
+          assign menu_handle = menu_path | split: '/products/' | last | split: '/' | first
+        endif
+      endif
+
+      case menu_handle
+        when 'vesper-s1-4wd-50', 'vesper-s1-4wd-40', 'v1000', 'v600'
+          if menu_product == blank
+            assign menu_product = all_products[menu_handle]
+          endif
+          assign menu_title = menu_product.title | default: link.title
+      endcase
+    -%}
+    <a href="{{ link.url | escape }}" class="site-dropdown__link">{{ menu_title | escape }}</a>
+  {%- endfor -%}
+{%- endcapture -%}
+
 <nav class="site-header fixed top-0 left-0 right-0 z-50 v-headerbar">
   <div class="site-header__inner v-container">
     <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
@@ -60,9 +92,7 @@
                 class="site-dropdown__menu"
                 data-products-menu
               >
-                {%- for link in products_menu.links -%}
-                  <a href="{{ link.url }}" class="site-dropdown__link">{{ link.title }}</a>
-                {%- endfor -%}
+                {{ product_menu_items }}
               </div>
             </div>
 
@@ -182,9 +212,7 @@
             class="site-mobile__products"
             data-mobile-products-menu
           >
-            {%- for link in products_menu.links -%}
-              <a href="{{ link.url }}" class="site-dropdown__link">{{ link.title }}</a>
-            {%- endfor -%}
+            {{ product_menu_items }}
           </div>
 
         {%- else -%}
