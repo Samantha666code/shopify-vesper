@@ -80,7 +80,7 @@
       {%- endcomment -%}
       {%- comment -%} Barlow and Barlow Condensed are loaded globally to match Nuxt. {%- endcomment -%}
 
-      <title>{{ shop.name }}</title>
+      <title>{{ page_title | default: shop.name | escape }}</title>
 
       {%- if page_description -%}
         <meta name="description" content="{{ page_description | escape }}">

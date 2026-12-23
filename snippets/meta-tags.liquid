@@ -85,7 +85,7 @@
   content="{{ og_description | escape }}"
 >
 
-<title>{{ shop.name }}</title>
+<title>{{ page_title | default: shop.name | escape }}</title>
 
 <link
   rel="canonical"
