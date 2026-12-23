@@ -11,7 +11,10 @@
   "sections": {
     "support": {
       "type": "vesper-support",
-      "settings": {},
+      "settings": {
+        "service_heading": "Mower sales and service enquiries",
+        "service_subtitle": "Vesper Robot Mower Pty Ltd is based in Melbourne, Victoria. Contact us before travelling or sending a mower for repair."
+      },
       "blocks": {
         "support-phone": {
           "type": "support_card",
@@ -49,40 +52,40 @@
         "service-1": {
           "type": "service_point",
           "settings": {
-            "city": "Sydney, NSW",
-            "role": "Main Service Center",
-            "description": "Full diagnostics, repairs, and parts"
+            "city": "Melbourne, VIC",
+            "role": "Vesper sales and support",
+            "description": "Templestowe showroom by appointment. Ask about a home demo in Melbourne’s eastern suburbs."
           }
         },
         "service-2": {
           "type": "service_point",
           "settings": {
-            "city": "Melbourne, VIC",
-            "role": "Authorised Partner",
-            "description": "Sales and basic service"
+            "city": "Brisbane, QLD",
+            "role": "Queensland sales and supply",
+            "description": "Contact our Melbourne team for mower selection, delivery options and wholesale enquiries."
           }
         },
         "service-3": {
           "type": "service_point",
           "settings": {
             "city": "Perth, WA",
-            "role": "Authorised Partner",
-            "description": "Sales and basic service"
+            "role": "Western Australia enquiries",
+            "description": "Send us your postcode and model so we can confirm available service options."
           }
         },
         "service-4": {
           "type": "service_point",
           "settings": {
-            "city": "Brisbane, QLD",
-            "role": "Authorised Partner",
-            "description": "Sales and basic service"
+            "city": "Sydney, NSW",
+            "role": "TerraMow enquiries",
+            "description": "Please direct TerraMow enquiries to RoboTerra Limited at sales@terramow.com."
           }
         },
         "warranty-1": {
           "type": "warranty",
           "settings": {
-            "title": "Standard Warranty",
-            "body": "<p>Check the product page for the warranty period. If no period is listed, contact us with the model name or your order number.</p>"
+            "title": "TerraMow V600 and V1000 warranty",
+            "body": "<p>Vesper covers the mower for 3 years and the battery for 2 years. For other models, check the product page or contact us with your order number. This warranty is in addition to your rights under Australian Consumer Law.</p>"
           }
         },
         "warranty-2": {
