@@ -46,7 +46,7 @@
           "type": "nav_link",
           "settings": {
             "label": "Dealers",
-            "link": "/pages/contact"
+            "link": "/pages/robotic-mower-dealers"
           }
         }
       },
