@@ -409,6 +409,12 @@
                 </div>
 
                 {% render 'vesper-warranty', product: product, placement: 'price' %}
+                {%- case product.handle -%}
+                  {%- when 'v600', 'v1000' -%}
+                    <p>Free standard delivery on retail orders within our <a href="/pages/shipping-policy"><u>supply area</u></a>.</p>
+                  {%- when 'vesper-s1-4wd-40', 'vesper-s1-4wd-50' -%}
+                    <p>Freight is quoted separately. <a href="mailto:info@vesperrobot.au?subject={{ product.title | url_encode }}%20freight%20quote"><u>Email your postcode for a quote</u></a> before ordering.</p>
+                {%- endcase -%}
 
                 {%- unless vpd_variant.available -%}
                   <div class="vpd-out-of-stock">
