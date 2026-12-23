@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="{{ request.locale.iso_code }}" data-currency="{{ cart.currency | default: shop.currency }}">
   <head>
+    {% if request.page_type == 'index' %}<meta name="google-site-verification" content="ekUUOvVtR6seVTsnZ4XOXWc9Hp8lnmElWbuPiBuyJTs" />{% endif %}
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#070a08">
