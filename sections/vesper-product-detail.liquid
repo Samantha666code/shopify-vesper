@@ -310,6 +310,13 @@
             <h1 class="vpd-title">{{ detail_title | escape }}</h1>
             <p class="vpd-tagline">{{ vpd_tagline }}</p>
 
+            {%- case product.handle -%}
+              {%- when 'v600', 'v1000' -%}
+                <p><a href="/pages/terramow-v600-vs-v1000"><u>Compare the V600 and V1000 for your lawn size</u></a></p>
+              {%- when 'vesper-s1-4wd-40', 'vesper-s1-4wd-50' -%}
+                <p><a href="/pages/slope-and-solar-farm-mowing"><u>Check slope and access requirements for your site</u></a></p>
+            {%- endcase -%}
+
             <div class="vpd-feature-badges">
               {%- assign vpd_badge_items = vpd_badges | split: '|' -%}
               {%- for badge in vpd_badge_items -%}
