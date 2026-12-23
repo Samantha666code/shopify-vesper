@@ -8,6 +8,11 @@
     assign term = item.properties.Warranty | strip
   else
     assign term = product.metafields.custom.warranty.value | strip
+    if product.handle == 'v600' or product.handle == 'v1000'
+      if term == '3 Years'
+        assign term = '3 years on the mower, 2 years on the battery'
+      endif
+    endif
   endif
 -%}
 
