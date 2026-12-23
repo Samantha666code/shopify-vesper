@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "footer",
   "name": "Footer (AgriTech)",
@@ -87,7 +96,7 @@
         "contact_title": "Contact Us",
         "email": "info@vesperrobot.au",
         "phone": "+61 448 290 926",
-        "address": "3 Read Street, Templestowe VIC 3106, Australia",
+        "address": "20 Iris Road, Glen Iris VIC 3146, Australia",
         "follow_title": "Follow Us",
         "linkedin_url": "https://www.linkedin.com/in/alan-gan-vesperinno/",
         "show_whatsapp": true,

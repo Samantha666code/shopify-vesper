@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "contact": {
@@ -63,7 +72,7 @@
             "icon": "📍",
             "tone": "location",
             "title": "Address",
-            "content": "3 Read Street, Templestowe VIC 3106",
+            "content": "20 Iris Road, Glen Iris VIC 3146",
             "action_type": "none",
             "action_value": "",
             "action_label": "",
