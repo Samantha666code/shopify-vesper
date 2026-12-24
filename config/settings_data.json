@@ -27,7 +27,8 @@
   },
   "platform_customizations": {
     "custom_css": [
-      "/* thank-you页面隐藏表单ID:1208064，表单页面不受影响 */.page--thank-youdiv[data-form-id=\"1208064\"]{display: none !important;}"
+      "/* thank-you页面隐藏表单ID:1208064，表单页面不受影响 */.page--thank-youdiv[data-form-id=\"1208064\"] {display: none !important;}",
+      "#vesper-cart-drawer {z-index: 1000000;}"
     ]
   }
 }
