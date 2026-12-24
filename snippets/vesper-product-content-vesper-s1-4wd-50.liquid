@@ -6,94 +6,94 @@
 {%- assign vpd_name = name | default: 'Remote Control Lawn Mower — 119% Slope (Grip Tread)' -%}
 
 {%- capture s1_4wd_50_g1 -%}
-Max Slope=50° (119% Grade)
-Obstacle Clearance=10 cm
-Cutting Width=53 cm (21")
-Peak Cutting Power=1985 W
-Cutting Torque=8.13 N·m
-Max Tall Grass Cut=130 cm
-Top Speed=1.5 m/s
-Cutting Efficiency=2000 ㎡/hr (3× coverage)
+Maximum rated slope=50° in suitable conditions
+Obstacle clearance=10 cm
+Cutting width=53 cm
+Peak cutting power=1,985 W
+Cutting torque=8.13 N·m
+Tall grass=Ask about grass height and density before choosing a blade
+Top speed=1.5 m/s
+Mowing rate=Up to 2,000 m² per hour, depending on conditions
 {%- endcapture -%}
 
 {%- capture s1_4wd_50_g2 -%}
-Battery=56V automotive-grade LiFePO₄
-Battery Capacity=12Ah (3000 ㎡) / 18Ah (4500 ㎡)
-Cycle Life=1500+ cycles (3× industry average)
-Runtime (12Ah)=Up to 1.5 hours
-Runtime (18Ah)=Up to 2.25 hours
-Charging Time (600W)=~70 min (12Ah) / ~90 min (18Ah)
-Drive=4-Motor AWD, 4× independent brushless, 1000W traction output
-Control=FOC torque control, electronic braking, 5ms response
+Battery=56 V LiFePO₄
+Battery options=12 Ah or 18 Ah
+Battery cycle rating=1,500+ cycles
+Run time (12 Ah)=Up to 90 minutes
+Run time (18 Ah)=Up to 135 minutes
+Charging time (600 W)=About 70 minutes (12 Ah) or 90 minutes (18 Ah)
+Drive=Four independent brushless motors, 1,000 W traction output
+Control=Electronic braking and torque control
 {%- endcapture -%}
 
 {%- capture s1_4wd_50_g3 -%}
-Chassis=High-clearance aluminum alloy (aircraft-grade)
-Deck Material=DC06 deep-draw stamped steel
-Tires=12mm non-directional tread teeth, semi-solid TPU
+Chassis=Aluminium alloy
+Deck material=Pressed steel (DC06)
+Tyres=Semi-solid TPU with 12 mm tread
 Weight=64 kg
-Remote Control=DJI-grade, 5ms response, 400m range
+Remote control=Handheld controller
 Safety=4 ultrasonic sensors + front bumper, tilt/roll auto-stop
-Vacuum Suction=931 CFM, 70 L collection bag
-Modes=Discharge, Mulch, Bag, Leaf Shredding Vacuum
+Leaf collection=Optional vacuum attachment with a 70 L bag
+Mowing options=Discharge, mulch or collect, depending on accessories
 {%- endcapture -%}
 
 <section class="vpd-section" id="overview" data-reveal>
   <div class="v-container">
-    <h2 class="vpd-section-title">Learn More About {{ vpd_code }} {{ vpd_name }}</h2>
+    <h2 class="vpd-section-title">When to consider the Grip Tread S1</h2>
     <div class="vpd-learn__cards">
       <article class="vpd-learn-card">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-remote.webp' | asset_url }}" width="1079" height="1079" alt="All-Wheel Beast Drive" loading="lazy">
+          <img src="{{ 'vesper-remote.webp' | asset_url }}" width="1079" height="1079" alt="Mowrator S1 remote control" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">All-Wheel Beast Drive</h3>
-          <p class="vpd-learn-card__desc">4-Motor AWD with 4× independent brushless motors delivers 1000W of traction output. Combined with 12mm grip-tread tires, the S1 4WD maintains grip on 50° slopes, wet grass, and loose soil — terrain that defeats walk-behind and ride-on mowers.</p>
+          <h3 class="vpd-learn-card__title">Choosing Grip Tread tyres</h3>
+          <p class="vpd-learn-card__desc">The raised tread is designed for traction on banks. Before choosing the 50° model, check the steepest section, the surface and the space you have to turn.</p>
         </div>
       </article>
       <article class="vpd-learn-card vpd-learn-card--reverse">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-tall-grass.webp' | asset_url }}" width="1079" height="1079" alt="1985W Peak Cutting Power" loading="lazy">
+          <img src="{{ 'vesper-tall-grass.webp' | asset_url }}" width="1079" height="1079" alt="S1 mower in long grass" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">1985W Peak Cutting Power</h3>
-          <p class="vpd-learn-card__desc">8.13 N·m of cutting torque chews through 1.3 m tall grass, wet matted patches, and tough weeds without stalling. The high-lift blade creates strong airflow that stands grass up for a clean, even cut on the first pass.</p>
+          <h3 class="vpd-learn-card__title">A 53 cm cut</h3>
+          <p class="vpd-learn-card__desc">The 53 cm deck covers a broad strip in each pass. Allow extra time for dense patches, long grass and turns around trees.</p>
         </div>
       </article>
       <article class="vpd-learn-card">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-vacuum.webp' | asset_url }}" width="1079" height="1079" alt="Multi-Season Yard Care" loading="lazy">
+          <img src="{{ 'vesper-vacuum.webp' | asset_url }}" width="1079" height="1079" alt="Leaf collection attachment" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">Multi-Season Yard Care</h3>
-          <p class="vpd-learn-card__desc">Switch between Discharge, Mulch, Bag, and the 931 CFM leaf-shredding vacuum. The 70 L collection bag turns autumn leaves into fine mulch in one pass — replace the rake, blower, and chipper with a single machine.</p>
+          <h3 class="vpd-learn-card__title">What happens to the clippings?</h3>
+          <p class="vpd-learn-card__desc">Choose between discharging the clippings, mulching or collecting them. Ask which blades, catcher and leaf collection accessories come with your package.</p>
         </div>
       </article>
       <article class="vpd-learn-card vpd-learn-card--reverse">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-aluminum.webp' | asset_url }}" width="1258" height="1300" alt="Engineered Like a Tank" loading="lazy">
+          <img src="{{ 'vesper-aluminum.webp' | asset_url }}" width="1258" height="1300" alt="Steel cutting deck" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">Engineered Like a Tank</h3>
-          <p class="vpd-learn-card__desc">Aircraft-grade aluminum chassis paired with DC06 deep-draw stamped steel deck stands up to commercial-duty use. Modular, service-friendly design — replace blades, batteries, and key parts in minutes with no specialized tools.</p>
+          <h3 class="vpd-learn-card__title">Chassis and deck</h3>
+          <p class="vpd-learn-card__desc">The S1 pairs an aluminium chassis with a steel cutting deck. If access is tight, check the overall width with your chosen tyres fitted.</p>
         </div>
       </article>
       <article class="vpd-learn-card">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-no-rtk.webp' | asset_url }}" width="212" height="212" alt="Ready in Seconds" loading="lazy">
+          <img src="{{ 'vesper-no-rtk.webp' | asset_url }}" width="212" height="212" alt="Handheld mower control" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">Ready in Seconds</h3>
-          <p class="vpd-learn-card__desc">No RTK base station to set up, no app to pair, no fuel to mix. Pick up the DJI-grade remote and the S1 connects in under 5 seconds. Mow from up to 400 m away — from the porch, the shade, or the office window.</p>
+          <h3 class="vpd-learn-card__title">You steer each pass</h3>
+          <p class="vpd-learn-card__desc">Use the handheld remote to steer and turn. Plan where you’ll stand so you can see the mower and the area you’re cutting.</p>
         </div>
       </article>
       <article class="vpd-learn-card vpd-learn-card--reverse">
         <div class="vpd-learn-card__image">
-          <img src="{{ 'vesper-local-repair.webp' | asset_url }}" width="840" height="940" alt="Local AU Support" loading="lazy">
+          <img src="{{ 'vesper-local-repair.webp' | asset_url }}" width="840" height="940" alt="Australian service and repairs" loading="lazy">
         </div>
         <div class="vpd-learn-card__body">
-          <h3 class="vpd-learn-card__title">Local AU Support</h3>
-          <p class="vpd-learn-card__desc">Local repair hubs in NSW and Victoria and a 30-day return policy. Vesper AU is engineered by former DJI experts and supported by a local team that responds within 2 business days.</p>
+          <h3 class="vpd-learn-card__title">Parts and service in Australia</h3>
+          <p class="vpd-learn-card__desc">Contact Vesper with your model, postcode and the part or service you need. We’ll check availability and the options for your area.</p>
         </div>
       </article>
     </div>
@@ -156,79 +156,79 @@ Modes=Discharge, Mulch, Bag, Leaf Shredding Vacuum
       </div>
     </div>
     <div class="vpd-more">
-      <button type="button" class="v-btn v-btn--ghost" data-request-demo data-message="Hello! I'm interested in getting a quote for the {{ vpd_code }} {{ vpd_name }}. Could you please provide more information?">Learn More About Specifications →</button>
+      <button type="button" class="v-btn v-btn--ghost" data-request-demo data-message="Hello! I'm interested in getting a quote for the {{ vpd_code }} {{ vpd_name }}. Could you please provide more information?">Ask about specifications</button>
     </div>
   </div>
 </section>
 
 <section class="vpd-section" id="faq" data-reveal>
   <div class="v-container">
-    <h2 class="vpd-section-title">Frequently Asked Questions</h2>
+    <h2 class="vpd-section-title">Before you choose an S1</h2>
     <div class="v-accordion vpd-faq__accordion" data-accordion>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>What is the difference between the 50° Grip Tread and 40° Wide Wheel editions?</span>
+          <span>How much room do I need to turn?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">Both use the same 4-Motor AWD platform, 53 cm deck, and 1985W peak power. The 50° Grip Tread edition uses aggressive tread tires for maximum slope climbing on 50° (119% grade) terrain. The 40° Wide Wheel edition uses wider TPU tires for a larger contact patch — preferred for soft soil, mud, and customers who want extra stability.</p>
+          <p class="vpd-faq-answer">Check the space at both ends of each run, especially beside fences and garden beds. Send us a photo or a sketch of the bank so we can discuss the turning area.</p>
         </div>
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>How long does the battery last and what is the maximum mowing area?</span>
+          <span>Which S1 tyres suit my block?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">Powered by 56V LiFePO₄ batteries with 1500 cycles — 3× the industry average. The 18Ah battery runs up to 2h 15m and covers up to 4500 ㎡ per charge. The 12Ah runs up to 1h 30m and covers 3000 ㎡. Charging from a 600W charger takes ~90 min (18Ah) and ~70 min (12Ah).</p>
+          <p class="vpd-faq-answer">Mowrator rates the Wide Wheel model for up to 40° and the Grip Tread model for up to 50° in suitable conditions. The surface, access and room to turn can all affect the choice. <a href="/pages/slope-and-solar-farm-mowing">See what we check on a sloping site</a>.</p>
         </div>
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>What safety features protect the operator and bystanders?</span>
+          <span>How long does a charge last?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">The S1 has 4 ultrasonic sensors that detect obstacles, people, and pets — slowing or stopping the machine and blades on approach. A front bumper adds an impact buffer. Tilt and roll-over sensors automatically stop the blades if the unit tips beyond a safe angle.</p>
+          <p class="vpd-faq-answer">Allow up to 90 minutes with the 12 Ah battery or 135 minutes with the 18 Ah battery. Steep ground, dense grass and frequent turns can shorten the run time.</p>
         </div>
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>Is it controlled only by a remote, and how far does it reach?</span>
+          <span>Can the S1 mow on its own?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">Yes — operated entirely by the included remote control. Signal range reaches up to 400 m. For large areas, one-touch straight-line and one-touch turning functions are available. For safety and visual range, 100 m is the recommended working distance.</p>
+          <p class="vpd-faq-answer">No. You steer the S1 with the handheld remote throughout the mow. If you’d like the mower to work to a schedule, <a href="/pages/terramow-v600-vs-v1000">compare the two TerraMow models</a>.</p>
         </div>
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>What mowing modes are available?</span>
+          <span>What should I include in a demo request?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">Three primary modes: Mulching (cuts clippings into fine fragments that fertilize the lawn), Bagging (collects clippings in a rear bag for easy disposal), and Rear Discharge (expels clippings out the back for quick cleanup). The 4-in-1 add-on adds the leaf-shredding vacuum.</p>
+          <p class="vpd-faq-answer">Tell us your suburb and the area you mow. Include the narrowest access point and the spot where you find it hardest to turn.</p>
         </div>
       </div>
       <div class="v-accordion__item" data-open="false">
         <button type="button" class="v-accordion__trigger" data-accordion-trigger aria-expanded="false">
-          <span>What maintenance does the S1 require?</span>
+          <span>Can I collect or mulch the clippings?</span>
           {%- render 'vesper-icons', icon: 'chevron-down' -%}
         </button>
         <div class="v-accordion__panel">
-          <p class="vpd-faq-answer">Routine maintenance is limited to blade replacement and machine cleaning. There is no oil, no spark plugs, no fuel filter. LiFePO₄ batteries need only a top-up charge every 3 months during long-term storage to stay above 70%.</p>
+          <p class="vpd-faq-answer">The S1 supports discharge, mulching and collection. Ask us to confirm the blade and accessories included with your chosen package.</p>
         </div>
       </div>
     </div>
     <div class="vpd-more">
-      <button type="button" class="v-btn v-btn--ghost" data-request-demo data-message="Hello! I'm interested in getting a quote for the {{ vpd_code }} {{ vpd_name }}. Could you please provide more information?">Learn More →</button>
+      <button type="button" class="v-btn v-btn--ghost" data-request-demo data-message="Hello! I'm interested in getting a quote for the {{ vpd_code }} {{ vpd_name }}. Could you please provide more information?">Ask us about the S1</button>
     </div>
   </div>
 </section>
 
 <section class="vpd-section vpd-section--tint" data-reveal id="related">
   <div class="v-container">
-    <h2 class="vpd-section-title">You May Also Like</h2>
+    <h2 class="vpd-section-title">Compare the other S1 model</h2>
     <div class="vpd-related__grid">
       <a class="vpd-related-card" href="/products/vesper-s1-4wd-40">
         <div class="vpd-related-card__cover">
