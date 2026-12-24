@@ -419,6 +419,9 @@
             {%- else -%}
               <form
                 data-product-form
+                method="post"
+                action="{{ routes.cart_add_url }}"
+                enctype="multipart/form-data"
                 class="vpd-form"
                 {% if product.handle == 'v600' or product.handle == 'v1000' %}data-creator-eligible="true"{% endif %}
               >
