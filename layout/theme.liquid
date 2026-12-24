@@ -354,6 +354,16 @@ html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #
         .site-header .site-header__logo img.v-logo {width:100% !important; height:auto !important; max-width:161px;}
         .site-header :is(.site-header__right,.site-header__actions) {flex:0 0 auto !important; gap:clamp(3px,1.25vw,8px) !important;}
         .site-header .site-icon-btn {flex:none; width:clamp(38px,10.5vw,42px); height:42px;}
+        .site-header #mobile-menu-panel {max-height:calc(100vh - 56px); max-height:calc(100dvh - 56px); overflow-y:auto; overscroll-behavior:contain;}
+        #mobile-menu-panel .site-mobile__products .site-dropdown__link {
+          display:flex; align-items:center; min-height:44px; padding-block:8px; white-space:normal;
+          line-height:1.35; font-size:15px; opacity:1;
+        }
+        #MainContent .vesper-booking > .v-section {padding-top:24px;}
+        #MainContent .vesper-booking .booking-lead {margin-bottom:20px;}
+        #MainContent .vesper-booking .booking-form-card {padding-block:18px;}
+        #MainContent .vesper-booking :is(.v-field, .booking-layout > *, .booking-row > *) {min-width:0;}
+        #MainContent .vesper-booking :is(select, input[type=date]) {width:100%; min-width:0; max-width:100%; box-sizing:border-box;}
         .site-footer .site-footer__link {overflow-wrap:anywhere;}
         main form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {font-size:16px !important;}
         main form :is(input,select,textarea,button), main :is(h2,h3,[id]) {scroll-margin-bottom:calc(78px + env(safe-area-inset-bottom,0px));}
