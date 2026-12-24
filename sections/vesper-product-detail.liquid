@@ -29,6 +29,16 @@
   assign vpd_new = 'false'
 
   case product.handle
+    when 'mowrator-landbeast'
+      assign vpd_code = 'Mowrator LandBeast'
+      assign vpd_name = 'Autonomous Lawn Mower'
+      assign vpd_category_name = 'Lawn Mower'
+      assign vpd_category_id = 'lawn-mower'
+      assign vpd_tagline = 'Map your mowing area and LandBeast follows the route on its own. It cuts and collects the grass, then takes the clippings to your chosen unloading spot.'
+      assign vpd_badges = 'Autonomous mowing|Four-wheel drive|53 cm cut'
+      assign vpd_why = 'For larger blocks where you want to collect clippings as you mow.|Allow access to the unloading spot and the battery swap point.|Ask us to check slopes and turning room, especially near embankments.'
+      assign vpd_features = 'Network RTK and 360° camera vision help the mower follow a mapped route.|The 70 L catcher empties at the designated spot and mowing resumes.|The mower returns to the swap point when the battery runs low. You change the battery by hand.'
+      assign vpd_price_text = '$14,999.00 AUD'
     when 'vesper-s1-4wd-50'
       assign vpd_code = 'Mowrator S1 4WD'
       assign vpd_name = '50° Grip Tread'
@@ -392,6 +402,12 @@
                 <span class="vpd-price-stock vpd-price-stock--out">Coming soon</span>
               </div>
               <button type="button" class="v-btn v-btn--primary v-btn--block v-btn--lg vpd-add-to-cart" disabled>Coming soon</button>
+            {%- elsif product.handle == 'mowrator-landbeast' and vpd_variant.available == false -%}
+              <div class="vpd-price-section">
+                <span class="vpd-price-current">{{ vpd_variant.price | money_with_currency }}</span>
+              </div>
+              <p style="margin:0 0 1rem">Contact Vesper to check availability and delivery to your postcode.</p>
+              <a class="v-btn v-btn--primary v-btn--block v-btn--lg" href="#vpd-quote">Enquire about LandBeast</a>
             {%- else -%}
               <form
                 data-product-form
@@ -474,7 +490,7 @@
     </div>
   </section>
 
-  {%- if product.handle == 'v600' or product.handle == 'v1000' or product.handle == 'vesper-s1-4wd-40' or product.handle == 'vesper-s1-4wd-50' or product.handle == 'af718' or product.handle == 'af305' or product.handle == 'isobus' or product.handle == 'vs100' or product.handle == 'w20' or product.handle == 'aries300n' or product.handle == 'taurus80e' -%}
+  {%- if product.handle == 'mowrator-landbeast' or product.handle == 'v600' or product.handle == 'v1000' or product.handle == 'vesper-s1-4wd-40' or product.handle == 'vesper-s1-4wd-50' or product.handle == 'af718' or product.handle == 'af305' or product.handle == 'isobus' or product.handle == 'vs100' or product.handle == 'w20' or product.handle == 'aries300n' or product.handle == 'taurus80e' -%}
     <nav class="vpd-anchor-nav" aria-label="Product page sections">
       <div class="v-container">
         <a href="#overview">Overview</a>
@@ -509,6 +525,34 @@
   {%- endif -%}
 
   {%- case product.handle -%}
+    {%- when 'mowrator-landbeast' -%}
+      <section class="vpd-section" id="overview">
+        <div class="v-container" style="max-width:850px">
+          <h2 class="vpd-section-title">How LandBeast works on your block</h2>
+          <div class="vpd-overview__lead">{{ product.description }}</div>
+        </div>
+      </section>
+      <section class="vpd-section" id="specifications">
+        <div class="v-container" style="max-width:850px">
+          <h2 class="vpd-section-title">LandBeast specifications</h2>
+          <table class="v-specs-table" style="width:100%"><tbody>
+            <tr><th scope="row">Drive</th><td>Four-wheel drive</td></tr>
+            <tr><th scope="row">Cutting width</th><td>53 cm</td></tr>
+            <tr><th scope="row">Catcher capacity</th><td>70 L</td></tr>
+            <tr><th scope="row">Navigation</th><td>Network RTK and 360° camera vision</td></tr>
+            <tr><th scope="row">Battery change</th><td>Automatic return for a manual swap</td></tr>
+          </tbody></table>
+        </div>
+      </section>
+      <section class="vpd-section" id="faq">
+        <div class="v-container" style="max-width:850px">
+          <h2 class="vpd-section-title">Choosing a Mowrator</h2>
+          <h3 style="font-size:1.3rem;margin-block:1rem .5rem">How does it differ from the S1?</h3>
+          <p>LandBeast follows a mapped route. With the <a href="/products/vesper-s1-4wd-40"><u>S1 Wide Wheel</u></a> or <a href="/products/vesper-s1-4wd-50"><u>S1 Grip Tread</u></a>, you steer each pass using a handheld remote.</p>
+          <h3 style="font-size:1.3rem;margin-block:1rem .5rem">Does LandBeast recharge itself?</h3>
+          <p>No. You’ll need to swap the battery when it returns. If you’d like to compare autonomous options for a large lawn, see the <a href="/pages/terramow-x-awd"><u>TerraMow X AWD</u></a>.</p>
+        </div>
+      </section>
     {%- when 'vesper-s1-4wd-50' -%}
       {% render 'vesper-product-content-vesper-s1-4wd-50', code: 'Mowrator S1 4WD', name: '50° Grip Tread' %}
     {%- when 'vesper-s1-4wd-40' -%}
@@ -676,7 +720,7 @@
         </div>
         <div class="vpd-buybar__actions">
           <button type="button" class="vpd-buybar__btn vpd-buybar__btn--demo" data-request-demo data-whatsapp="{{ vpd_whatsapp }}" data-message="Hello! I would like to request a demo of the {{ vpd_code }} {{ vpd_name }}.">Request a demo</button>
-          <a class="vpd-buybar__btn vpd-buybar__btn--buy" href="#vpd-buy">Buy Now</a>
+          {% if product.handle == 'mowrator-landbeast' and vpd_variant.available == false %}<a class="vpd-buybar__btn vpd-buybar__btn--buy" href="#vpd-quote">Enquire</a>{% else %}<a class="vpd-buybar__btn vpd-buybar__btn--buy" href="#vpd-buy">Buy Now</a>{% endif %}
         </div>
       </div>
     </div>
