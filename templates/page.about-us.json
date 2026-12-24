@@ -1,8 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "about": {
       "type": "vesper-about",
-      "settings": {},
       "blocks": {
         "journey-1": {
           "type": "journey_item",
@@ -129,7 +137,28 @@
         "stat-2",
         "stat-3",
         "stat-4"
-      ]
+      ],
+      "settings": {
+        "intro_heading": "About Vesper Robot Mowers",
+        "intro_subtitle": "Robot mowers, slope mowers and precision farm technology for Australia",
+        "intro_body": "<p>Vesper Robot Mowers is a Melbourne company that sells, demonstrates and supports robotic and remote-controlled lawn mowers. We are based at 20 Iris Road, Glen Iris VIC 3146, and we are an authorised TerraMow distributor in Australia. We also supply Mowrator S1 remote-controlled slope mowers.</p><p>Homeowners: we help you choose between a wire-free TerraMow V600 or V1000 and a Mowrator S1 for steep slopes, with free on-site demos in Melbourne's eastern suburbs.</p><p>Commercial sites: we assess slopes, solar farm rows and large grounds before recommending a mower.</p><p>Retailers: we supply TerraMow and Mowrator mowers wholesale, with demo units, training and after-sales support.</p><p>We also supply precision agriculture technology to Australian growers, including autosteering systems, ISOBUS terminals, spray control, land levelling and orchard spraying robots. Our sister brand AgNova Australia supplies farm equipment at agnovaaustralia.com.</p>",
+        "intro_image": "agriculture-6502282.webp",
+        "intro_image_alt": "Agricultural Technology",
+        "journey_heading": "Our Journey",
+        "journey_subtitle": "From drones to agricultural robotics",
+        "team_heading": "Leadership Team",
+        "team_subtitle": "Expertise driving innovation",
+        "values_heading": "Our Values",
+        "values_subtitle": "What drives us forward",
+        "stats_heading": "Why Choose Us",
+        "stats_subtitle": "Our proven track record",
+        "cta_heading": "Talk to us about your lawn or farm",
+        "cta_description": "Email info@vesperrobot.au or call +61 448 290 926 or +61 468 361 419, Monday to Friday, 9am to 5pm.",
+        "contact_button_label": "Contact Us",
+        "whatsapp_number": "61448290926",
+        "demo_message": "Hello! I would like to request a demo of Vesper Robot Mowers products.",
+        "demo_label": "Request Demo"
+      }
     }
   },
   "order": [
