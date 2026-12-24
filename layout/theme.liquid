@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" data-currency="{{ cart.currency | default: shop.currency }}">
+<html lang="{{ request.locale.iso_code }}" data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency | escape }}">
   <head>
     {% if request.page_type == 'index' %}<meta name="google-site-verification" content="ekUUOvVtR6seVTsnZ4XOXWc9Hp8lnmElWbuPiBuyJTs" />{% endif %}
     <meta charset="utf-8">
