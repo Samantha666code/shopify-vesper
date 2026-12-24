@@ -300,6 +300,47 @@ html[data-theme="dark"] #MainContent .vesper-booking .booking-lead {color:#e5edd
   #MainContent .v-page-hero__title {font-size:1.875rem;}
   #MainContent .vesper-booking .booking-lead {text-align:left;}
 }
+
+/* Keep the contrast of the form, filters and product tiles in the dark colour scheme. */
+html[data-theme="dark"] #MainContent :is(.booking-form-card,.booking-side-card,.v-products-filter,.v-legal__contact,.v-legal__toc) {
+  color:#f1f4ee !important; background:#101713 !important; border-color:#344137 !important;
+}
+html[data-theme="dark"] #MainContent :is(.v-page-hero__title,.gradient-text-secondary,.gradient-text,.v-products-hero h1) {
+  background:none !important; color:#f1f4ee !important; -webkit-text-fill-color:#f1f4ee !important;
+}
+html[data-theme="dark"] #MainContent :is(.v-products-filter__tab,.booking-step-index,.p-card__cat) {
+  background:#263528 !important; color:#def7c1 !important; border-color:#495e4c !important;
+}
+html[data-theme="dark"] #MainContent .v-products-filter__tab.is-active { background:#b3ed63 !important; color:#13210d !important; }
+#MainContent :is(.vesper-contact,.vesper-booking,.vpd-page) :is(.v-field__label,.vcp-item__label,.vcp-facts dt){
+  font-size:.9rem !important; text-transform:none !important; line-height:1.45; letter-spacing:.01em !important;
+}
+#MainContent :is(.vesper-contact,.vesper-booking,.vpd-quote-form) :is(input:not([type="radio"]):not([type="checkbox"]),textarea,select) {
+  font-size:16px !important; min-height:46px; max-width:100%;
+}
+#MainContent :is(.vesper-contact,.vesper-booking) :is(.v-btn,button[type="submit"]) {
+  font-size:1rem; min-height:46px; text-transform:none; letter-spacing:normal;
+}
+#MainContent .v-products-grid .p-card__desc {font-size:1rem;line-height:1.52;display:block;max-height:none;height:auto;overflow:visible;}
+#MainContent .v-products-grid .p-card__cat {font-size:.8125rem;letter-spacing:normal;text-transform:none;}
+#MainContent .v-products-grid .p-card__cta {font-size:.9375rem;line-height:1.45;}
+#MainContent .v-products-filter__tab {font-size:.9375rem;min-height:44px;}
+@media(max-width:749px){
+  #MainContent > .shopify-section:has(> h1):has(> p) {padding-inline:0;max-width:100%;}
+  #MainContent > .shopify-section:has(> p) > h1 {font-size:1.875rem !important;line-height:1.16 !important;}
+  #MainContent .vpd-page .vpd-tagline, #MainContent .booking-form-head p, #MainContent .vcp-form__sub {font-size:1rem;line-height:1.55;}
+  #MainContent .v-page-hero {padding-block:32px;}
+}
+
+#MainContent .vpd-page :is(.vpd-feature-badge,.vpd-price-stock,.vpd-stock-badge,.vpd-quantity-label,.vpd-payments__label) {
+  font-size:.8125rem; line-height:1.4; text-transform:none; letter-spacing:normal; white-space:normal;
+}
+#MainContent .vpd-page .vpd-cta-buttons .v-btn, #MainContent .vesper-support .v-btn {font-size:1rem;letter-spacing:normal;text-transform:none;white-space:normal;}
+#MainContent .vpd-page .v-tabs__tab {font-size:.875rem;line-height:1.35;letter-spacing:normal;text-transform:none;}
+html[data-theme="dark"] #MainContent .vpd-anchor-nav {background:#101713 !important;}
+html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #MainContent .vpd-payments__label{color:#dde6de !important;}
+#MainContent .vesper-support .service-desc {font-size:1rem;line-height:1.55;}
+
       </style>
     {% endif %}
   </head>
