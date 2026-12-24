@@ -226,7 +226,11 @@
           {%- elsif product.images.size > 1 -%}
             <div class="v-carousel vpd-gallery__carousel" data-carousel>
               <div class="v-carousel__track" data-carousel-track>
+                {%- assign displayed_image_number = 0 -%}
                 {%- for image in product.images -%}
+                  {%- if product.handle == 'vesper-s1-4wd-40' and image.src contains 'products-vesper-s1-4wd-50_d19cb17b-' -%}{%- continue -%}{%- endif -%}
+                  {%- if product.handle == 'vesper-s1-4wd-50' and image.src contains 'products-vesper-s1-4wd-40.jpg' -%}{%- continue -%}{%- endif -%}
+                  {%- assign displayed_image_number = displayed_image_number | plus: 1 -%}
                   <div class="v-carousel__slide">
                     <img
                       class="vpd-gallery__image"
@@ -234,7 +238,7 @@
                       alt="{{ image.alt | default: vpd_alt | escape }}"
                       width="{{ image.width }}"
                       height="{{ image.height }}"
-                      {% if forloop.first %}loading="eager"{% else %}loading="lazy"{% endif %}>
+                      {% if displayed_image_number == 1 %}loading="eager"{% else %}loading="lazy"{% endif %}>
                   </div>
                 {%- endfor -%}
               </div>
@@ -248,11 +252,15 @@
               </div>
 
               <div class="vpd-thumbs">
+                {%- assign displayed_image_number = 0 -%}
                 {%- for image in product.images -%}
+                  {%- if product.handle == 'vesper-s1-4wd-40' and image.src contains 'products-vesper-s1-4wd-50_d19cb17b-' -%}{%- continue -%}{%- endif -%}
+                  {%- if product.handle == 'vesper-s1-4wd-50' and image.src contains 'products-vesper-s1-4wd-40.jpg' -%}{%- continue -%}{%- endif -%}
+                  {%- assign displayed_image_number = displayed_image_number | plus: 1 -%}
                   <button
                     type="button"
-                    class="vpd-thumb{% if forloop.first %} is-active{% endif %}"
-                    data-carousel-thumb="{{ forloop.index0 }}"
+                    class="vpd-thumb{% if displayed_image_number == 1 %} is-active{% endif %}"
+                    data-carousel-thumb="{{ displayed_image_number | minus: 1 }}"
                     aria-label="Show image {{ forloop.index }}"
                   >
                     <img
