@@ -2,7 +2,7 @@
 
 {% render 'vesper-page-hero',
    title: 'Support',
-   subtitle: "We're here to help with any questions or issues",
+   subtitle: "Tell us your mower model, postcode and what’s happening. If you have an order number, include that too.",
    breadcrumb: 'Support' %}
 
 {%- liquid
@@ -39,7 +39,7 @@
               {%- when 'mailto' -%}
                 <a class="v-btn v-btn--primary v-btn--lg v-btn--block" href="mailto:{{ block.settings.action_value }}?subject=Technical Support Request">{{ block.settings.action_label }}</a>
               {%- when 'whatsapp' -%}
-                <a class="v-btn v-btn--primary v-btn--lg v-btn--block" href="https://wa.me/{{ block.settings.action_value }}?text={{ 'Hello! I need support with Vesper AgriTech products.' | url_encode }}" target="_blank" rel="noopener">{{ block.settings.action_label }}</a>
+                <a class="v-btn v-btn--primary v-btn--lg v-btn--block" href="https://wa.me/{{ block.settings.action_value }}?text={{ 'Hi Vesper, I need help with my mower. My model and postcode are ' | url_encode }}" target="_blank" rel="noopener">{{ block.settings.action_label }}</a>
             {%- endcase -%}
           </div>
         {%- endfor -%}
@@ -58,11 +58,11 @@
               <path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </span>
-          <h3>Operating Hours</h3>
+          <h3>Support hours</h3>
           <div class="hours-info">
-            <p><strong>Australia Time Zone:</strong> AEST/AEDT (UTC+10/+11)</p>
-            <p><strong>Monday - Friday:</strong> 9:00 AM - 5:00 PM</p>
-            <p><strong>Weekend:</strong> By appointment</p>
+            <p>Melbourne time (AEST or AEDT)</p>
+            <p>Monday to Friday, 9 am – 5 pm</p>
+            <p>Weekends by appointment</p>
           </div>
         </div>
 
@@ -73,13 +73,13 @@
               <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" stroke="currentColor" stroke-width="1.7"/>
             </svg>
           </span>
-          <h3>Services Available</h3>
+          <h3>How we can help</h3>
           <div class="hours-info">
-            <p>✅ On-site Demonstrations</p>
-            <p>✅ Remote Technical Support</p>
-            <p>✅ Remote Diagnostics</p>
-            <p>✅ Emergency Response</p>
-            <p>✅ Software Updates</p>
+            <p>On-site demos</p>
+            <p>Remote technical support</p>
+            <p>Remote diagnostics</p>
+            <p>Parts and repair enquiries</p>
+            <p>Software updates</p>
           </div>
         </div>
       </div>
@@ -129,7 +129,7 @@
                 {% render 'vesper-icons', icon: 'chevron-down' %}
               </button>
               <div class="v-accordion__panel">
-                {{ block.settings.body }}
+                {{ block.settings.body | replace: 'Spare parts are available for all our products. Lead time is typically 3-7 business days within Australia. Contact us for specific part availability and pricing.', 'Send us your mower model, the part you need and your postcode. We’ll check availability, price and delivery time for your area.' }}
               </div>
             </div>
           {%- endfor -%}
