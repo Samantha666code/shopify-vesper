@@ -23,6 +23,20 @@
     elsif product.tags contains 'Best Seller'
       assign card_flag = 'Best seller'
     endif
+    case product.handle
+      when 'v600'
+        assign card_desc = 'For lawns up to 600 m². Map your garden with three cameras and schedule regular trims without a boundary wire.'
+        assign card_flag = blank
+      when 'v1000'
+        assign card_desc = 'For lawns up to 1,200 m². The 4.5 Ah battery covers around 160–300 m² per charge, depending on conditions.'
+        assign card_flag = blank
+      when 'vesper-s1-4wd-40'
+        assign card_desc = 'Remote control with wider tyres. Rated up to 40° in suitable conditions. Check gate width and room to turn.'
+        assign card_flag = blank
+      when 'vesper-s1-4wd-50'
+        assign card_desc = 'Steer each pass by remote. Rated up to 50° in suitable conditions. Ask us to assess your bank and access.'
+        assign card_flag = blank
+    endcase
   else
     assign card_url = '/products/' | append: id
     assign card_title = code | append: ' ' | append: name
