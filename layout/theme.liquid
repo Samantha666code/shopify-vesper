@@ -431,6 +431,31 @@ html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #
       }
       html[data-theme] body.template-index #demo .demo-form-card input[type=radio],body.template-index #demo .demo-form-card input[type=radio] {color-scheme:only light !important; accent-color:#254221 !important;}
     </style>
+<style id="vesper-tablet-and-enquiry">
+/* Vesper responsive controls, shared by the home and detail templates. */
+@media (min-width:768px) and (max-width:1023px) {
+  .site-header .site-header__nav {display:none !important;}
+  .site-header .site-header__right {flex:0 0 auto; margin-left:auto;}
+  .site-header .site-header__actions {gap:10px;}
+  .site-header .site-header__actions .site-icon-btn {width:42px;height:42px;}
+  .site-header .site-header__toggle {display:inline-flex !important;}
+  .site-header #mobile-menu-panel[hidden] {display:none !important;}
+  .site-header #mobile-menu-panel:not([hidden]) {display:block !important; overflow-y:auto; max-height:calc(100dvh - 56px); overscroll-behavior:contain;}
+  #mobile-menu-panel .site-mobile__products .site-dropdown__link {display:flex;align-items:center;min-height:44px;white-space:normal;}
+  #MainContent .vpd-page .vpd-section[id] {scroll-margin-top:128px;}
+}
+@media (max-width:1023px) {
+  #zotabox-app #multi-Box.welcomeAndOfflineMsg {display:none !important;}
+  #zotabox-app .ztb-tab-container {right:8px !important; bottom:calc(8px + env(safe-area-inset-bottom,0px)) !important; z-index:45 !important;}
+  #MainContent .vpd-page .vpd-buybar {padding-right:66px !important;}
+  #MainContent .vpd-page .vpd-buybar__inner {width:100%;max-width:100%;}
+}
+#MainContent .vpd-page #vpd-quote .vpd-cta-inner p a {color:#b8ef70 !important;text-decoration:underline;text-underline-offset:3px;}
+#MainContent .vpd-page #vpd-quote .vpd-cta-inner > p {color:#dbe6d8;}
+#MainContent .vpd-page .vpd-learn-card__image img {transform:none !important;}
+#MainContent .vpd-page #vpd-quote {scroll-margin-top:124px;}
+@media(max-width:767px){#MainContent .vpd-page #vpd-quote {scroll-margin-top:62px;}}
+</style>
   </head>
 
   {%- if template.name == 'index' -%}
