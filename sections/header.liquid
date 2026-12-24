@@ -45,6 +45,13 @@
     -%}
     <a href="{{ link.url | escape }}" class="site-dropdown__link">{{ menu_title | escape }}</a>
   {%- endfor -%}
+  {%- assign vesper_product_urls = products_menu.links | map: 'url' -%}
+  {%- unless vesper_product_urls contains '/products/mowrator-landbeast' -%}
+    <a class="site-dropdown__link" href="/products/mowrator-landbeast">Mowrator LandBeast Autonomous Mower</a>
+  {%- endunless -%}
+  {%- unless vesper_product_urls contains '/pages/terramow-x-awd' -%}
+    <a class="site-dropdown__link" href="/pages/terramow-x-awd">TerraMow X AWD Robotic Lawn Mower</a>
+  {%- endunless -%}
 {%- endcapture -%}
 
 <nav class="site-header fixed top-0 left-0 right-0 z-50 v-headerbar">
