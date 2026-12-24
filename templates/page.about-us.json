@@ -79,7 +79,7 @@
           "settings": {
             "icon": "📊",
             "title": "Market Intelligence",
-            "description": "Deep understanding of both Chinese manufacturing capabilities and global market needs for optimal product-market fit."
+            "description": "We choose mowers that suit Australian lawns, slopes and local conditions."
           }
         },
         "value-4": {
@@ -94,8 +94,8 @@
           "type": "stat",
           "settings": {
             "icon": "🌱",
-            "title": "10+ Years Experience",
-            "description": "Deep expertise in agricultural technology, continuously innovating since 2014."
+            "title": "15+ Years in Robotics",
+            "description": "Founder experience across DJI, Alibaba DAMO Academy and robotic lawn mowers."
           }
         },
         "stat-2": {
@@ -140,7 +140,7 @@
       ],
       "settings": {
         "intro_heading": "About Vesper Robot Mowers",
-        "intro_subtitle": "Robot mowers, slope mowers and precision farm technology for Australia",
+        "intro_subtitle": "Sales, demos and support from Glen Iris, Melbourne",
         "intro_body": "<p>Vesper Robot Mowers is a Melbourne company that sells, demonstrates and supports robotic and remote-controlled lawn mowers. We are based at 20 Iris Road, Glen Iris VIC 3146, and we are an authorised TerraMow distributor in Australia. We also supply Mowrator S1 remote-controlled slope mowers.</p><p>Homeowners: we help you choose between a wire-free TerraMow V600 or V1000 and a Mowrator S1 for steep slopes, with free on-site demos in Melbourne's eastern suburbs.</p><p>Commercial sites: we assess slopes, solar farm rows and large grounds before recommending a mower.</p><p>Retailers: we supply TerraMow and Mowrator mowers wholesale, with demo units, training and after-sales support.</p><p>We also supply precision agriculture technology to Australian growers, including autosteering systems, ISOBUS terminals, spray control, land levelling and orchard spraying robots. Our sister brand AgNova Australia supplies farm equipment at agnovaaustralia.com.</p>",
         "intro_image": "agriculture-6502282.webp",
         "intro_image_alt": "Agricultural Technology",
