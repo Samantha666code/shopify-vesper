@@ -36,6 +36,9 @@
         {%- for product in collection.products -%}
           {%- render 'vesper-product-card', product: product -%}
         {%- endfor -%}
+        {%- if paginate.current_page == 1 and collection.handle == 'lawn-mower' or collection.handle == 'all' -%}
+          {% render 'vesper-product-card', code: 'TerraMow X AWD', name: 'Robotic Lawn Mower', category_name: 'Lawn Mower', page_link: '/pages/terramow-x-awd', page_image: 'https://cdn.shopify.com/s/files/1/0660/7362/4758/files/x_robot.webp?v=1796175314', price: 'Price on enquiry', description: 'The X Series cuts in both directions. A 50.2 cm floating deck follows the contours of larger, uneven lawns.' %}
+        {%- endif -%}
       </div>
 
       {%- if paginate.pages > 1 -%}
