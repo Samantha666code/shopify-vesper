@@ -24,6 +24,8 @@
       assign card_flag = 'Best seller'
     endif
     case product.handle
+      when 'mowrator-landbeast'
+        assign card_desc = 'Autonomous mowing with a 53 cm cut and a 70 L catcher. Returns to a swap point for a manual battery change.'
       when 'v600'
         assign card_desc = 'For lawns up to 600 m². Map your garden with three cameras and schedule regular trims without a boundary wire.'
         assign card_flag = blank
@@ -39,6 +41,9 @@
     endcase
   else
     assign card_url = '/products/' | append: id
+    if page_link != blank
+      assign card_url = page_link
+    endif
     assign card_title = code | append: ' ' | append: name
     assign card_desc = description | strip_html | strip | truncate: 118
     assign card_category = category_name | default: 'Vesper'
@@ -75,6 +80,8 @@
           loading: 'lazy',
           decoding: 'async'
       }}
+    {%- elsif page_image != blank -%}
+      <img class="v-product-card__img" src="{{ page_image | escape }}" alt="{{ card_title | escape }}" loading="lazy" decoding="async" width="1040" height="1040">
     {%- elsif image != blank -%}
       <img
         class="v-product-card__img"
