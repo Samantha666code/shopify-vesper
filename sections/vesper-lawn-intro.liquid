@@ -6,19 +6,19 @@
     --gutter: max(6vw, (100vw - 1380px) / 2);
     background: var(--paper);
     color: var(--ink);
-    font-family: Barlow, system-ui, sans-serif;
-    line-height: 1.5;
+    font-family: "Work Sans", system-ui, sans-serif;
+    line-height: 1.6;
   }
   #demo, .vl-home [id] { scroll-margin-top: 64px; }
   .vl-home h1, .vl-home h2, .vl-home h3 {
     color: inherit;
     font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -.048em;
+    line-height: 1.1;
+    letter-spacing: -.028em;
     margin: 0;
   }
   .vl-home h1 { font-size: clamp(46px, 5.7vw, 100px); }
-  .vl-home h2 { font-size: clamp(36px, 4.3vw, 72px); max-width: 19ch; }
+  .vl-home h2 { font-size: clamp(31px, 3.45vw, 60px); max-width: 22ch; }
   .vl-home h3 { font-size: clamp(26px, 2.2vw, 42px); }
   .vl-home p { margin: 0; }
   .vl-home a { color: inherit; text-decoration: none; }
@@ -104,7 +104,7 @@
   .vl-stage-light .vl-visual { order: 2; }
   .vl-story { align-self: center; padding: clamp(50px,6vw,110px) 5vw; }
   .vl-story .vl-kicker { color: var(--accent); }
-  .vl-story h2 { max-width: 14ch; font-size: clamp(38px,4.7vw,90px); }
+  .vl-story h2 { max-width: 19ch; font-size: clamp(32px,3.5vw,62px); }
   .vl-story .vl-data { display: flex; align-items: center; gap: 18px; margin: 34px 0; }
   .vl-data b { color: var(--accent); font-size: clamp(62px,5.6vw,108px); line-height: 1; letter-spacing: -.07em; white-space: nowrap; }
   .vl-data span { font-size: 17px; max-width: 19ch; line-height: 1.35; }
@@ -161,6 +161,13 @@
     .vl-columns { grid-template-columns: 1fr; }
     .vl-heading { margin-bottom: 24px; }
   }
+  .vl-home :is(h1,h2,h3) {font-family:Barlow,"Work Sans",system-ui,sans-serif;text-wrap:balance}
+  .vl-home .vl-caption p,.vl-home .vl-story details p,.vl-home .vl-story>p:not(.vl-kicker),.vl-home .vl-lead {line-height:1.58;text-wrap:pretty}
+  .vl-home .vl-story .vl-guide {margin:20px 0;max-width:48ch;font-size:16px}
+  .vl-home .vl-guide a {color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+  .vl-home .vl-guide a:hover {text-decoration-thickness:2px}
+  .vl-home .vl-caption h3 {letter-spacing:-.02em}
+  @media(max-width:640px){.vl-home .vl-story h2{font-size:clamp(28px,7.6vw,36px)} .vl-home .vl-caption p{margin-bottom:16px} .vl-home .vl-story summary{font-size:17px} .vl-home .vl-benefits span{font-size:13px}}
 </style>
 
 <div class="vl-home">
@@ -230,7 +237,7 @@
         </div>
         <div class="vl-caption">
           <h3>{{ section.settings.scene1 | escape }}</h3>
-          <p>{{ section.settings.description1 | escape }}</p>
+          <p>For connected lawns up to 1,200 m². Check the width of the gate between your front and back gardens.</p>
           <a class="vl-link" href="{{ routes.root_url }}products/v1000">{{ section.settings.link1 | escape }}</a>
         </div>
       </article>
@@ -240,7 +247,7 @@
         </div>
         <div class="vl-caption">
           <h3>{{ section.settings.scene0 | escape }}</h3>
-          <p>{{ section.settings.description0 | escape }}</p>
+          <p>For lawns up to 600 m². Set a mowing schedule for the week and adjust it as the seasons change.</p>
           <a class="vl-link" href="{{ routes.root_url }}products/v600">{{ section.settings.link0 | escape }}</a>
         </div>
       </article>
@@ -267,6 +274,7 @@
         <summary>{{ section.settings.topic01 | escape }}</summary>
         <p>{{ section.settings.copy01 | escape }}</p>
       </details>
+      <p class="vl-guide">How much grass do you actually mow? Subtract the house, driveway and garden beds, then <a href="/pages/terramow-v600-vs-v1000">compare the V600 and V1000 by lawn area</a>.</p>
       <div class="vl-actions">
         <a class="vl-button vl-primary" href="{{ routes.root_url }}products/v600">V600 ↗</a>
         <a class="vl-button vl-primary" href="{{ routes.root_url }}products/v1000">V1000 ↗</a>
@@ -286,7 +294,7 @@
         <b>{{ section.settings.metric1 | escape }}</b>
         <span>{{ section.settings.unit1 | escape }}</span>
       </div>
-      <p><strong>Price match:</strong> we match the official Mowrator Australia website price on the day you order. Free on-site demos in Melbourne.</p>
+      <p>We match Mowrator Australia’s price for the same model and battery on the day you order.</p>
       <details name="vl-{{ section.id }}-1" open>
         <summary>{{ section.settings.topic10 | escape }}</summary>
         <p>{{ section.settings.copy10 | escape }}</p>
@@ -295,7 +303,12 @@
         <summary>{{ section.settings.topic11 | escape }}</summary>
         <p>{{ section.settings.copy11 | escape }}</p>
       </details>
-      <details><summary>Where the S1 works</summary><p>Solar panel rows: mow the grass under and between panels without walking every row. Send us the lowest panel height and the row gap so we can check the fit.<br>Steep banks and batters: the grip-tread model is rated to 50° and the wide-wheel model to 40°.<br>Dam walls, creek banks and drain edges: steer from a distance, so nobody has to stand on a wet or unstable edge.</p></details>
+      <details>
+        <summary>Will the S1 fit my site?</summary>
+        <p><strong>Solar farms.</strong> Measure the gap between the footings and the lowest panel height. The 53 cm cutting width tells you how much grass the blade cuts. The full mower needs more room.</p>
+        <p><strong>Dam walls and creek banks.</strong> Let us know about soft edges, drop-offs and changes in slope. A tyre rating alone can’t tell you whether a bank is suitable.</p>
+      </details>
+      <p class="vl-guide"><a href="/pages/slope-and-solar-farm-mowing">What to measure on slopes and between solar panels</a></p>
       <div class="vl-actions">
         <a class="vl-button vl-primary" href="{{ routes.root_url }}products/vesper-s1-4wd-50">S1 50° ↗</a>
         <a class="vl-button vl-primary" href="{{ routes.root_url }}products/vesper-s1-4wd-40">S1 40° ↗</a>
