@@ -17,7 +17,7 @@
           "settings": {
             "year": "2015-2018",
             "title": "DJI Intelligent Perception System Team",
-            "description": "Core member, pioneered mass production of 8,000 units/day. DJI held 90% market share in consumer and agricultural drones.",
+            "description": "Core member of DJI's intelligent perception team, helping scale production to 8,000 units a day.",
             "logo_asset": "dji_logo.webp"
           }
         },
@@ -26,7 +26,7 @@
           "settings": {
             "year": "2018-2022",
             "title": "Alibaba DAMO Academy",
-            "description": "Architect for robotics team, reported to Professor Tan Ping (3D vision expert). Focused on spatial intelligence and robotics technologies.",
+            "description": "Robotics architect at Alibaba DAMO Academy, focused on spatial intelligence.",
             "logo_asset": "alibaba_damo_academy_logo.webp"
           }
         },
@@ -35,7 +35,7 @@
           "settings": {
             "year": "2022",
             "title": "Robotic Lawn Mower Company",
-            "description": "Co-founded company with investment from Mr. Lei Jun (Xiaomi) and Mr. Zeng Liqing (Tencent). Achieved successful mass production and overseas export.",
+            "description": "Co-founded a robotic lawn mower company backed by Lei Jun (Xiaomi) and Zeng Liqing (Tencent).",
             "logo_asset": "xiaomi_logo.webp"
           }
         },
@@ -44,7 +44,7 @@
           "settings": {
             "year": "2024",
             "title": "Vesper Robot Mowers",
-            "description": "Extended expertise to large-scale agriculture. Partnered with Australia-China Agricultural Association. Established product matrix including agricultural robots and lawn mowers.",
+            "description": "Founded Vesper to bring proven mowing and farm robots to Australia, with local setup and support.",
             "logo_asset": "logo.webp"
           }
         },
@@ -55,7 +55,7 @@
             "photo_alt": "Alan Gan - Founder & CEO of Vesper Robot Mowers",
             "name": "Alan Gan",
             "position": "Founder & CEO",
-            "bio": "<p>Top-tier expert in the drone and robotics industry with over 15 years of deep experience. Former core member of DJI's intelligent perception system team and architect at Alibaba DAMO Academy.</p><p>Led industry-first mass production of 8,000 units/day at DJI and co-founded a robotic lawn mower company that secured investment from Mr. Lei Jun (Xiaomi) and Mr. Zeng Liqing (Tencent).</p>"
+            "bio": "<p>Over 15 years in drones and robotics, formerly at DJI and Alibaba DAMO Academy.</p>"
           }
         },
         "value-1": {
