@@ -364,6 +364,20 @@ html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #
         #MainContent .vesper-booking .booking-form-card {padding-block:18px;}
         #MainContent .vesper-booking :is(.v-field, .booking-layout > *, .booking-row > *) {min-width:0;}
         #MainContent .vesper-booking :is(select, input[type=date]) {width:100%; min-width:0; max-width:100%; box-sizing:border-box;}
+        #MainContent .booking-choice span {display:inline-flex; align-items:center; min-height:44px; font-size:15px;}
+        #MainContent .booking-choice input:focus-visible + span {outline:2px solid currentColor; outline-offset:3px;}
+        html[data-theme="dark"] #MainContent .booking-choice span {
+          background:#19261c !important; color:#f1f4ee !important; border-color:#69826e !important;
+        }
+        html[data-theme="dark"] #MainContent .booking-choice input:checked + span {
+          background:#b3ed63 !important; color:#13210d !important; border-color:#b3ed63 !important;
+        }
+        html[data-theme="dark"] #MainContent :is(.booking-form-card,.vesper-contact) :is(input,textarea)::placeholder {
+          color:#abb7ae !important; opacity:1;
+        }
+        html[data-theme="dark"] #MainContent :is(.booking-form-card,.vesper-contact) .v-field__label {color:#e2ebe2 !important;}
+        #MainContent .vpd-page .vpd-info {min-width:0;}
+        #MainContent .vpd-page .vpd-buybar__price {overflow-wrap:normal; word-break:normal;}
         .site-footer .site-footer__link {overflow-wrap:anywhere;}
         main form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {font-size:16px !important;}
         main form :is(input,select,textarea,button), main :is(h2,h3,[id]) {scroll-margin-bottom:calc(78px + env(safe-area-inset-bottom,0px));}
