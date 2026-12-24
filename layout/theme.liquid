@@ -81,12 +81,7 @@
       {%- endcomment -%}
       {%- comment -%} Barlow and Barlow Condensed are loaded globally to match Nuxt. {%- endcomment -%}
 
-      <title>{{ page_title | default: shop.name | escape }}</title>
-
-      {%- if page_description -%}
-        <meta name="description" content="{{ page_description | escape }}">
-      {%- endif -%}
-      <link rel="canonical" href="{{ canonical_url }}">
+      {% render 'meta-tags' %}
 
       {{ 'vesper-robot.css' | asset_url | stylesheet_tag }}
       {{ 'vesper-core.css' | asset_url | stylesheet_tag }}
