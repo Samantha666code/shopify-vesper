@@ -6,7 +6,20 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign v_meta = page_description
+  if request.page_type == 'product'
+    case product.handle
+      when 'v600'
+        assign v_meta = 'TerraMow V600 wire-free robot mower for lawns up to 600 m². See cutting heights, coverage per charge and demo options in Melbourne’s east.'
+      when 'v1000'
+        assign v_meta = 'TerraMow V1000 robot mower for up to 1,200 m² of lawn. Compare its 4.5 Ah battery, mowing range and set-up with the V600. Melbourne demos available.'
+      when 'vesper-s1-4wd-40'
+        assign v_meta = 'Compare the Mowrator S1 4WD Wide Wheel remote control mower, rated up to 40°. Check gate clearance, turning space and demo options in Melbourne.'
+      when 'vesper-s1-4wd-50'
+        assign v_meta = 'Explore the Mowrator S1 4WD Grip Tread remote control mower, rated up to 50°. Ask Vesper in Melbourne about access, traction and a site assessment.'
+    endcase
+  endif
+  assign og_description = v_meta | default: shop.description | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -92,9 +105,39 @@
   href="{{ canonical_url }}"
 >
 
-{% if page_description %}
+{% if v_meta %}
   <meta
     name="description"
-    content="{{ page_description | escape }}"
+    content="{{ v_meta | escape }}"
   >
 {% endif %}
+
+{%- if request.page_type == 'article' and article.handle == 'news/robot-mower-or-remote-control-mower-for-a-sloping-block' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | json }},
+      "description": {{ og_description | json }},
+      "mainEntityOfPage": {{ canonical_url | json }},
+      "datePublished": {{ article.published_at | date: "%Y-%m-%dT%H:%M:%S%:z" | json }},
+      "author": { "@type": "Organization", "name": "Vesper Robot Mowers", "url": {{ shop.url | json }} },
+      "publisher": { "@type": "Organization", "name": "Vesper Robot Mowers", "url": {{ shop.url | json }} }
+    }
+  </script>
+{%- elsif request.page_type == 'product' -%}
+  {%- case product.handle -%}
+    {%- when 'v600', 'v1000', 'vesper-s1-4wd-40', 'vesper-s1-4wd-50' -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | json }}},
+            {"@type":"ListItem","position":2,"name":"Lawn mowers","item":{{ '/collections/lawn-mower' | prepend: shop.url | json }}},
+            {"@type":"ListItem","position":3,"name":{{ product.title | json }},"item":{{ canonical_url | json }}}
+          ]
+        }
+      </script>
+  {%- endcase -%}
+{%- endif -%}
