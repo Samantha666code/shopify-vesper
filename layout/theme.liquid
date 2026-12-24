@@ -222,6 +222,41 @@
       data-creator-offers='{"3780156":"AIMI10","3787046":"ILYNNA56","3787405":"WUELLY63"}'
       data-storage-days="30"
     ></script>
+    {%- if request.page_type == 'page' -%}
+      {%- if page.handle == 'thank-you' or page.handle == 'home-mobile' -%}
+        <meta name="robots" content="noindex,follow">
+      {%- endif -%}
+    {%- elsif request.page_type == 'collection' and collection.handle == 'frontpage' and collection.all_products_count == 0 -%}
+      <meta name="robots" content="noindex,follow">
+    {%- endif -%}
+
+    {% if request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page' or request.page_type == 'article' %}
+      <style>
+        :is(.vpd-page,.vesper-booking,.vesper-contact,.v-products-cta,.v-mower-guide,.v-article) :is(p,li,td,th,label,input,textarea,select) {
+          font-family:"Work Sans",system-ui,sans-serif;
+          letter-spacing:normal;
+        }
+        :is(.vpd-page,.vesper-booking,.vesper-contact,.v-products-cta,.v-mower-guide,.v-article) :is(h1,h2,h3) {
+          font-family:Barlow,"Work Sans",system-ui,sans-serif;
+          font-weight:650; line-height:1.16; text-transform:none; letter-spacing:-.015em;
+          text-wrap:balance;
+        }
+        .vpd-page .vpd-title { font-size:clamp(1.75rem,3vw,2.6rem); }
+        .vpd-page .vpd-learn-card__title { font-size:1.3rem; }
+        .vpd-page :is(.vpd-tagline,.vpd-learn-card__desc,.vpd-faq-answer,.vpd-check-list li), .v-mower-guide p, .vesper-booking .booking-lead p, .vesper-contact .vcp-sub, .v-article p {
+          font-size:1rem; line-height:1.6; max-width:65ch; text-wrap:pretty; overflow-wrap:break-word;
+        }
+        .vpd-page .vpd-check-list li+li { margin-block-start:.5rem; }
+        .vpd-page .vpd-metric strong {font-size:clamp(1.25rem,3vw,2.125rem);line-height:1.15;letter-spacing:-.015em;font-variant-numeric:tabular-nums;}
+        .vpd-page .vpd-metric span {line-height:1.4;letter-spacing:normal;text-transform:none;}
+        @media (max-width: 749px) {
+          .vpd-page .vpd-metrics__grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+          .vpd-page .vpd-metric {min-width:0;padding-inline:.35rem;}
+          :is(.vesper-booking,.vesper-contact) :is(input,select,textarea) {font-size:16px;}
+          .vpd-page .vpd-feature-badges {flex-wrap:wrap;}
+        }
+      </style>
+    {% endif %}
   </head>
 
   {%- if template.name == 'index' -%}
