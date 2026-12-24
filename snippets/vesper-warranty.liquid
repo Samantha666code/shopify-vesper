@@ -20,7 +20,7 @@
   {%- case placement -%}
     {%- when 'price', 'cart' -%}
       {%- if placement == 'price' -%}
-        <input type="hidden" data-warranty-period value="{{ term | escape }}">
+        <input type="hidden" name="properties[Warranty]" data-warranty-period value="{{ term | escape }}">
         {%- assign benefit_class = 'vpd-creator-benefit' -%}
       {%- else -%}
         {%- assign benefit_class = 'v-cart-line__benefit' -%}
