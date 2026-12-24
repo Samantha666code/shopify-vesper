@@ -45,15 +45,12 @@
           class="site-footer__heading"
         >{{ section.settings.products_heading }}</div>
 
-        {%- assign items = section.settings.products_items | newline_to_br | split: '<br />' -%}
-
-        {%- for item in items -%}
-          {%- if item != blank -%}
-            <div
-              class="site-footer__link"
-            >{{ item | strip }}</div>
-          {%- endif -%}
-        {%- endfor -%}
+        <a class="site-footer__link" href="/collections/lawn-mower">Compare lawn mowers</a>
+        <a class="site-footer__link" href="/products/v600">TerraMow V600</a>
+        <a class="site-footer__link" href="/products/v1000">TerraMow V1000</a>
+        <a class="site-footer__link" href="/products/vesper-s1-4wd-40">Mowrator S1 40° Wide Wheel</a>
+        <a class="site-footer__link" href="/products/vesper-s1-4wd-50">Mowrator S1 50° Grip Tread</a>
+        <a class="site-footer__link" href="/blogs/news">Mower guides and news</a>
       </div>
 
       <div>
@@ -114,9 +111,14 @@
 
         {%- for item in items -%}
           {%- if item != blank -%}
-            <div
-              class="site-footer__link"
-            >{{ item | strip }}</div>
+              {%- assign v_contact = item | strip -%}
+              {%- if v_contact contains '@' -%}
+                <a class="site-footer__link" href="mailto:{{ v_contact | downcase | escape }}">{{ v_contact | downcase | escape }}</a>
+              {%- elsif v_contact contains '+61' -%}
+                <a class="site-footer__link" href="tel:{{ v_contact | remove: ' ' | escape }}">{{ v_contact | replace: '448290926', '448 290 926' | escape }}</a>
+              {%- else -%}
+                <div class="site-footer__link">{{ v_contact | escape }}</div>
+              {%- endif -%}
           {%- endif -%}
         {%- endfor -%}
       </div>
@@ -145,12 +147,12 @@
 </footer>
 
 {%- comment -%} 产品页底部由 .vpd-buybar 承担转化，避免两条固定底栏叠在一起 {%- endcomment -%}
-{%- if section.settings.mobile_cta_label != blank and template.name != 'product' -%}
+{%- if section.settings.mobile_cta_label != blank and template.name != 'product' and page.handle != 'book-demo' and page.handle != 'thank-you' -%}
   <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden">
     <a
       href="{{ section.settings.mobile_cta_link }}"
-      style="display: flex; align-items: center; justify-content: center; background: rgb(17, 17, 16); color: rgb(248, 247, 244); font-family: Barlow, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; padding: 15px 0px; text-transform: uppercase;"
-    >{{ section.settings.mobile_cta_label }}</a>
+      style="display:flex;align-items:center;justify-content:center;background:#111110;color:#f8f7f4;font:600 16px/1.4 Barlow,system-ui,sans-serif;letter-spacing:normal;padding:15px 16px;text-transform:none;"
+    >{{ section.settings.mobile_cta_label | replace: 'BOOK FREE DEMO', 'Book a free demo' | escape }}</a>
   </div>
 
   <div class="h-14 md:h-0"></div>
