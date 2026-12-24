@@ -279,7 +279,7 @@
 
           {%- if vpd_code != blank -%}
             <div class="vpd-badges">
-              <span class="vpd-stock-badge vpd-stock-badge--in">In Stock</span>
+              {% if product.available %}<span class="vpd-stock-badge vpd-stock-badge--in">In stock</span>{% endif %}
               {%- if vpd_best == 'true' -%}
                 <span class="vpd-stock-badge vpd-stock-badge--best">Best Seller</span>
               {%- endif -%}
@@ -529,7 +529,11 @@
       <section class="vpd-section" id="overview">
         <div class="v-container" style="max-width:850px">
           <h2 class="vpd-section-title">How LandBeast works on your block</h2>
-          <div class="vpd-overview__lead">{{ product.description }}</div>
+          <div class="vpd-overview__lead vpd-landbeast-copy">{{ product.description }}</div>
+          <style>
+            #MainContent .vpd-landbeast-copy h2 {font:650 1.35rem/1.25 Barlow,system-ui,sans-serif; margin:1.25em 0 .45em; text-align:left; text-transform:none;}
+            #MainContent .vpd-landbeast-copy p {font-size:1rem;line-height:1.6;margin:0 0 .8rem;}
+          </style>
         </div>
       </section>
       <section class="vpd-section" id="specifications">
