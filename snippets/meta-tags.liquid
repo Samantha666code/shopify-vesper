@@ -17,7 +17,50 @@
         assign v_meta = 'Compare the Mowrator S1 4WD Wide Wheel remote control mower, rated up to 40°. Check gate clearance, turning space and demo options in Melbourne.'
       when 'vesper-s1-4wd-50'
         assign v_meta = 'Explore the Mowrator S1 4WD Grip Tread remote control mower, rated up to 50°. Ask Vesper in Melbourne about access, traction and a site assessment.'
+      when 'af718'
+        assign v_meta = 'Explore the AF718 GNSS autosteering system for Australian farms. Check guidance, path planning and compatibility with your existing equipment.'
+      when 'af305'
+        assign v_meta = 'Review AF305 automated steering for tractors. Compare GNSS positioning, installation requirements and equipment compatibility before requesting a quote.'
+      when 'isobus'
+        assign v_meta = 'Explore ISOBUS implement control and terminal features. Check compatibility with your tractor and implements before choosing a system.'
+      when 'vs100'
+        assign v_meta = 'Review the VS100 spray control system for agricultural sprayers, including satellite guidance and section control. Check compatibility with your machine.'
+      when 'w20'
+        assign og_title = 'W20 GNSS Land Levelling System | Vesper Australia'
+        assign v_meta = 'Explore the W20 land levelling system for GNSS terrain surveys, height calibration and automatic blade control on Australian farms.'
+      when 'aries300n'
+        assign v_meta = 'Review the Aries300N hybrid orchard spraying robot, including GNSS navigation and obstacle detection. Ask about row spacing and orchard access.'
+      when 'taurus80e'
+        assign v_meta = 'Explore the Taurus80E electric mowing robot for professional use. Check navigation, site access and power requirements with the team.'
+      when 'egs101'
+        assign v_meta = 'Review the EGS101 excavator guidance system for bucket position, grade and depth. Check compatibility with your excavator and site requirements.'
     endcase
+  endif
+  if request.page_type == 'page' and v_meta == blank
+    case page.handle
+      when 'shipping-policy'
+        assign v_meta = 'Check Australian delivery times, freight arrangements for Mowrator, TerraMow shipping and pick-up by appointment in Glen Iris, Melbourne.'
+      when 'returns-policy'
+        assign v_meta = 'Find out how to cancel a Vesper order or request a return, exchange or refund. See what to include when contacting our Australian team.'
+      when 'warranty-policy'
+        assign v_meta = 'Find the warranty details for your Vesper purchase, what information to include in a claim and how to contact our Melbourne support team.'
+      when 'privacy-policy'
+        assign v_meta = 'Read how Vesper collects, uses and protects personal information when you visit the website or make an enquiry, and how to contact us about privacy.'
+      when 'terms-conditions'
+        assign v_meta = 'Read the terms and conditions for using the Vesper website, products and services. Find contact details for questions about these terms.'
+      when 'products-solutions'
+        assign v_meta = 'Browse agricultural equipment including GNSS steering, implement control and spraying systems. For lawn mowers, compare the Vesper mower range.'
+      when 'agri-home'
+        assign v_meta = 'Explore Vesper’s agricultural equipment range, including remote control mowing, GNSS steering and orchard machinery for Australian properties.'
+    endcase
+  elsif request.page_type == 'blog' and blog.handle == 'news'
+    assign og_title = 'Mower Guides and Australian News | Vesper Robot Mowers'
+    assign v_meta = 'Read Vesper’s Australian mower guides and product news. Compare automatic and remote control mowing for your lawn, from suburban blocks to steep banks.'
+  elsif request.page_type == 'collection' and collection.handle == 'all'
+    assign og_title = 'Lawn Mowers and Agricultural Equipment | Vesper Australia'
+    assign v_meta = 'Browse the Vesper range of TerraMow robot lawn mowers, Mowrator remote control mowers and agricultural equipment. Compare models and contact our team.'
+  elsif request.page_type == 'article' and article.handle == 'news/vesper-terramow-australia-partnership'
+    assign v_meta = 'Read about the partnership between Vesper and TerraMow and what it means for Australian customers looking for wire-free robotic lawn mowers.'
   endif
   assign og_description = v_meta | default: shop.description | default: shop.name
 
@@ -98,7 +141,7 @@
   content="{{ og_description | escape }}"
 >
 
-<title>{{ page_title | default: shop.name | escape }}</title>
+<title>{{ og_title | escape }}</title>
 
 <link
   rel="canonical"
