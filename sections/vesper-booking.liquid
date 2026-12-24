@@ -9,7 +9,7 @@
   assign service_blocks = section.blocks | where: 'type', 'service'
   assign step_blocks = section.blocks | where: 'type', 'step'
   assign today = 'now' | date: '%Y-%m-%d'
-  assign demo_mowers = collections['lawn-mower'].products
+  assign demo_handles = 'v600,v1000,vesper-s1-4wd-40,vesper-s1-4wd-50' | split: ','
 -%}
 
 <div class="vesper-booking">
@@ -99,8 +99,11 @@
               <label class="v-field__label" for="booking-equipment">Which mower would you like to try?</label>
               <select id="booking-equipment" class="v-select" name="contact[equipment]">
                 <option value="">Select a mower</option>
-                {%- for mower in demo_mowers -%}
+                {%- for demo_handle in demo_handles -%}
+                  {%- assign mower = all_products[demo_handle] -%}
+                  {%- if mower != blank -%}
                   <option value="{{ mower.title | escape }}">{{ mower.title | escape }}</option>
+                  {%- endif -%}
                 {%- endfor -%}
                 <option value="Not sure yet — need advice">Not sure yet — need advice</option>
               </select>
