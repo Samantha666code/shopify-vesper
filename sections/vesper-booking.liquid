@@ -3,7 +3,7 @@
 {% render 'vesper-page-hero',
    title: section.settings.hero_title,
    subtitle: section.settings.hero_subtitle,
-   breadcrumb: section.settings.hero_title %}
+   breadcrumb: 'Book a demo' %}
 
 {%- liquid
   assign service_blocks = section.blocks | where: 'type', 'service'
@@ -16,7 +16,7 @@
   <section class="v-section">
     <div class="v-container">
       {%- if section.settings.lead != blank -%}
-        <p class="booking-lead" data-reveal>Free on-site mower demos are available in Melbourne East. For other locations, include your postcode so we can check availability.</p>
+        <p class="booking-lead" data-reveal>We visit homes in Melbourne’s eastern suburbs. Further afield? Include your postcode and we’ll check availability.</p>
       {%- endif -%}
 
       <div class="booking-layout">
@@ -102,10 +102,18 @@
                 {%- for demo_handle in demo_handles -%}
                   {%- assign mower = all_products[demo_handle] -%}
                   {%- if mower != blank -%}
-                  <option value="{{ mower.title | escape }}">{{ mower.title | escape }}</option>
+                  <option value="{{ mower.title | escape }}">
+                    {%- case demo_handle -%}
+                      {%- when 'v600' -%}TerraMow V600
+                      {%- when 'v1000' -%}TerraMow V1000
+                      {%- when 'vesper-s1-4wd-40' -%}Mowrator S1 40° (wide wheels)
+                      {%- when 'vesper-s1-4wd-50' -%}Mowrator S1 50° (grip tread)
+                      {%- else -%}{{ mower.title | escape }}
+                    {%- endcase -%}
+                  </option>
                   {%- endif -%}
                 {%- endfor -%}
-                <option value="Not sure yet — need advice">Not sure yet — need advice</option>
+                <option value="Not sure yet — need advice">Help me choose</option>
               </select>
             </div>
 
@@ -147,13 +155,14 @@
             </div>
 
             <div class="v-field">
-              <label class="v-field__label" for="booking-location">Site / property address</label>
+              <label class="v-field__label" for="booking-location">Demo address and postcode</label>
               <input
                 id="booking-location"
                 class="v-input"
                 type="text"
                 name="contact[location]"
-                placeholder="Where should we meet you?"
+                autocomplete="street-address"
+                placeholder="Street, suburb and postcode"
               >
             </div>
 
