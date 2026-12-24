@@ -455,6 +455,15 @@ html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #
 #MainContent .vpd-page .vpd-learn-card__image img {transform:none !important;}
 #MainContent .vpd-page #vpd-quote {scroll-margin-top:124px;}
 @media(max-width:767px){#MainContent .vpd-page #vpd-quote {scroll-margin-top:62px;}}
+
+/* Leave Shopify’s form verification badge unobstructed when it appears. */
+@media(max-width:1023px){
+  body:has(> #shop-hcaptcha-badge-container) #zotabox-app .ztb-tab-container {bottom:calc(86px + env(safe-area-inset-bottom,0px)) !important;}
+  body:has(main form :is(input,select,textarea):focus) #zotabox-app .ztb-tab-container {visibility:hidden !important;}
+}
+@media(min-width:1024px){
+  body:has(> #shop-hcaptcha-badge-container) #zotabox-app .ztb-tab-container {right:72px !important;}
+}
 </style>
   </head>
 
