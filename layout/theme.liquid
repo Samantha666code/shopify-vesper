@@ -226,7 +226,9 @@
       {%- if page.handle == 'thank-you' or page.handle == 'home-mobile' -%}
         <meta name="robots" content="noindex,follow">
       {%- endif -%}
-    {%- elsif request.page_type == 'collection' and collection.handle == 'frontpage' and collection.all_products_count == 0 -%}
+    {%- elsif request.page_type == 'collection' and collection.all_products_count == 0 and collection.description == blank -%}
+      <meta name="robots" content="noindex,follow">
+    {%- elsif request.page_type == 'blog' and blog.articles_count == 0 -%}
       <meta name="robots" content="noindex,follow">
     {%- endif -%}
 
@@ -255,6 +257,49 @@
           :is(.vesper-booking,.vesper-contact) :is(input,select,textarea) {font-size:16px;}
           .vpd-page .vpd-feature-badges {flex-wrap:wrap;}
         }
+
+/* Reading layouts for Vesper's Australian guides and demo pages */
+#MainContent > .shopify-section:has(> h1):has(> p) {
+  width: min(100%, 74ch); margin-inline: auto; box-sizing: border-box;
+  padding-inline: clamp(20px, 4vw, 36px); padding-block: clamp(32px, 5vw, 64px);
+}
+#MainContent > .shopify-section:has(> p) > :is(h1,h2,h3),
+#MainContent .v-page-hero__title,
+#MainContent .vpd-page :is(.vpd-section-title,.vpd-learn-card__title) {
+  font-family: Barlow, "Work Sans", system-ui, sans-serif !important;
+  font-weight: 650; letter-spacing: -.015em !important; line-height: 1.16 !important;
+  text-transform: none; text-wrap: balance; overflow-wrap: break-word;
+}
+#MainContent > .shopify-section:has(> p) > h1, #MainContent .v-page-hero__title {
+  font-size: clamp(1.875rem, 4.8vw, 3rem); margin-bottom: .6em;
+}
+#MainContent > .shopify-section:has(> p) > h2 {
+  font-size: clamp(1.375rem, 3vw, 1.75rem); margin: 1.45em 0 .55em;
+}
+#MainContent > .shopify-section:has(> p) > h3 {
+  font-size: 1.2rem; margin: 1.35em 0 .5em;
+}
+#MainContent > .shopify-section:has(> h1) > :is(p,ul,ol),
+#MainContent .v-page-hero__subtitle, #MainContent .vesper-booking .booking-lead,
+#MainContent .vpd-page .vpd-overview__lead {
+  font-family: "Work Sans", system-ui, sans-serif; font-weight: 400; font-size: clamp(1rem,1.3vw,1.125rem);
+  line-height: 1.62; letter-spacing: normal; text-wrap: pretty; overflow-wrap: anywhere; 
+}
+#MainContent > .shopify-section:has(> h1) > :is(p,ul,ol) { margin: 0 0 1.05em; color: inherit; }
+#MainContent > .shopify-section:has(> h1) > :is(p,ul,ol) a, .vpd-page .vpd-overview__lead a, .vpd-faq-answer a, .v-mower-guide a { text-decoration: underline; text-underline-offset: .17em; }
+#MainContent .vesper-booking .booking-lead { margin-inline:auto; max-width:62ch; }
+html[data-theme="dark"] #MainContent .vesper-booking .booking-lead {color:#e5eddf !important;}
+@media (max-width:749px) {
+  #MainContent .vpd-page .vpd-section-title {font-size:1.65rem;}
+  #MainContent .vpd-page .vpd-learn-card__title {font-size:1.25rem;}
+  #MainContent .vpd-page :is(.vpd-qty input,.vpd-quote-form input,.vpd-quote-form select,.vpd-quote-form textarea) {font-size:16px;}
+  #MainContent .vpd-page :is(.vpd-tagline,.vpd-learn-card__desc,.vpd-faq-answer) {letter-spacing:normal;line-height:1.6;}
+  #MainContent .vpd-page .v-specs-table :is(td,th) {font-size:.9375rem;line-height:1.5;overflow-wrap:anywhere;}
+  #MainContent .vpd-page .v-specs-table th { width:42%; }
+  #MainContent .vpd-page .v-tabs__tab {min-height:44px;}
+  #MainContent .v-page-hero__title {font-size:1.875rem;}
+  #MainContent .vesper-booking .booking-lead {text-align:left;}
+}
       </style>
     {% endif %}
   </head>
