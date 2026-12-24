@@ -97,7 +97,7 @@
 
             <div class="v-field">
               <label class="v-field__label" for="booking-equipment">Which mower would you like to try?</label>
-              <select id="booking-equipment" class="v-select" name="contact[equipment]">
+              <select id="booking-equipment" aria-describedby="booking-model-note" class="v-select" name="contact[equipment]">
                 <option value="">Select a mower</option>
                 {%- for demo_handle in demo_handles -%}
                   {%- assign mower = all_products[demo_handle] -%}
@@ -113,10 +113,11 @@
                   </option>
                   {%- endif -%}
                 {%- endfor -%}
-                <option value="Mowrator LandBeast Autonomous Lawn Mower">Mowrator LandBeast (check availability)</option>
-                <option value="TerraMow X AWD Robotic Lawn Mower">TerraMow X AWD (check availability)</option>
+                <option value="Mowrator LandBeast Autonomous Lawn Mower">Mowrator LandBeast</option>
+                <option value="TerraMow X AWD Robotic Lawn Mower">TerraMow X AWD</option>
                 <option value="Not sure yet — need advice">Help me choose</option>
               </select>
+              <small id="booking-model-note" style="display:block;margin-top:6px;line-height:1.45">For LandBeast and TerraMow X AWD, we’ll confirm demo availability when we contact you.</small>
             </div>
 
             {%- if service_blocks.size > 0 -%}
