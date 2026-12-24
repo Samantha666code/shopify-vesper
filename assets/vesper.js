@@ -144,6 +144,34 @@
 
   /* ------------------------------------------------------- nav dropdowns */
 
+  function bindMobileMenu() {
+    var toggle = document.querySelector('[data-menu-toggle]');
+    var panel = document.querySelector('[data-menu-panel]');
+    if (!toggle || !panel) return;
+
+    function setOpen(isOpen) {
+      panel.hidden = !isOpen;
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(panel.hidden);
+    });
+
+    panel.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('click', function (event) {
+      if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || panel.hidden) return;
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+
   function bindNavDropdowns() {
     var dropdowns = document.querySelectorAll('[data-nav-dropdown]');
     if (!dropdowns.length) return;
@@ -406,7 +434,7 @@
     var targets = document.querySelectorAll('[data-reveal]');
     if (!targets.length) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
       targets.forEach(function (el) { el.classList.add('is-visible'); });
       return;
     }
@@ -771,6 +799,7 @@
   function init() {
     bindDrawers();
     bindNavDropdowns();
+    bindMobileMenu();
     bindAccordions();
     bindTabs();
     bindCarousels();
