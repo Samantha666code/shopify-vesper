@@ -55,14 +55,33 @@
   </div>
 </section>
 
+{%- if collection.handle == 'lawn-mower' -%}
+  <section class="v-mower-guide v-container" aria-labelledby="choose-mower">
+    <h2 id="choose-mower">Which mower suits your block?</h2>
+    <p>For regular mowing on a schedule, compare the <a href="/products/v600">TerraMow V600</a> for up to 600 m² of grass and the <a href="/products/v1000">V1000</a> for up to 1,200 m². <a href="/pages/terramow-v600-vs-v1000">Check how much each can mow on one charge</a>.</p>
+    <p>For a steep bank, the Mowrator S1 lets you steer each pass by remote control. The <a href="/products/vesper-s1-4wd-40">Wide Wheel</a> and <a href="/products/vesper-s1-4wd-50">Grip Tread</a> models have different slope ratings. Allow for the surface, access and room to turn.</p>
+    <p><a href="/blogs/news/robot-mower-or-remote-control-mower-for-a-sloping-block">Choosing a mower for a sloping block</a></p>
+  </section>
+{%- endif -%}
+
 {%- if collection.products_count > 0 -%}
   <section class="v-products-cta">
     <div class="v-container">
-      <h2>Ready to Transform Your Farming?</h2>
-      <p>Contact us today for a personalized demonstration or quote</p>
+      {%- if collection.handle == 'lawn-mower' or collection.handle == 'all' -%}
+        <h2>Need a hand choosing a mower?</h2>
+        <p>Tell us your suburb, lawn area and the trickiest part of your block.</p>
+      {%- else -%}
+        <h2>Have a question about this equipment?</h2>
+        <p>Tell us the model and the job you have in mind.</p>
+      {%- endif -%}
+      
       <div class="v-products-cta__actions">
-        <button type="button" class="v-btn v-btn--lg v-products-cta__primary" data-request-demo>Request a Demo</button>
-        <a class="v-btn v-btn--lg v-products-cta__outline" href="/pages/contact">Contact Us</a>
+        {%- if collection.handle == 'lawn-mower' or collection.handle == 'all' -%}
+          <a class="v-btn v-btn--lg v-products-cta__primary" href="/pages/book-demo">Book a mower demo</a>
+        {%- else -%}
+          <a class="v-btn v-btn--lg v-products-cta__primary" href="https://agnovaaustralia.com/enquiry/">Ask AgNova about farm equipment</a>
+        {%- endif -%}
+        <a class="v-btn v-btn--lg v-products-cta__outline" href="/pages/contact">Contact us</a>
       </div>
     </div>
   </section>
@@ -76,6 +95,9 @@
 {%- endif -%}
 
 {% stylesheet %}
+  .v-mower-guide.v-container { max-width: 760px; margin: 0 auto; padding: 20px 22px 48px; }
+  .v-mower-guide h2 {font-size:clamp(1.6rem,3vw,2rem); margin:0 0 1rem;}
+  .v-mower-guide p + p { margin-top: 1em; }
   .v-pagination {
     display: flex;
     align-items: center;
