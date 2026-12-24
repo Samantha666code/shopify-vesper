@@ -5,24 +5,18 @@
    subtitle: section.settings.hero_subtitle,
    breadcrumb: section.settings.hero_title %}
 
-{%- comment -%}
-  Equipment options are pulled from the catalogue so the dropdown stays in sync
-  with the store rather than being hard-coded. Note that Liquid caps a product
-  list at 50 items, which is plenty for this catalogue size.
-{%- endcomment -%}
 {%- liquid
   assign service_blocks = section.blocks | where: 'type', 'service'
   assign step_blocks = section.blocks | where: 'type', 'step'
   assign today = 'now' | date: '%Y-%m-%d'
-  assign all_products = collections.all.products
-  assign product_types = all_products | map: 'type' | uniq
+  assign demo_mowers = collections['lawn-mower'].products
 -%}
 
 <div class="vesper-booking">
   <section class="v-section">
     <div class="v-container">
       {%- if section.settings.lead != blank -%}
-        <p class="booking-lead" data-reveal>{{ section.settings.lead }}</p>
+        <p class="booking-lead" data-reveal>Free on-site mower demos are available in Melbourne East. For other locations, include your postcode so we can check availability.</p>
       {%- endif -%}
 
       <div class="booking-layout">
@@ -89,7 +83,7 @@
               </div>
 
               <div class="v-field">
-                <label class="v-field__label" for="booking-company">Farm / company</label>
+                <label class="v-field__label" for="booking-company">Company (optional)</label>
                 <input
                   id="booking-company"
                   class="v-input"
@@ -102,17 +96,11 @@
             </div>
 
             <div class="v-field">
-              <label class="v-field__label" for="booking-equipment">Equipment of interest</label>
+              <label class="v-field__label" for="booking-equipment">Which mower would you like to try?</label>
               <select id="booking-equipment" class="v-select" name="contact[equipment]">
-                <option value="">Select a machine or system</option>
-                {%- for type in product_types -%}
-                  <optgroup label="{{ type | default: 'Other equipment' }}">
-                    {%- for product in all_products -%}
-                      {%- if product.type == type -%}
-                        <option value="{{ product.title | escape }}">{{ product.title }}</option>
-                      {%- endif -%}
-                    {%- endfor -%}
-                  </optgroup>
+                <option value="">Select a mower</option>
+                {%- for mower in demo_mowers -%}
+                  <option value="{{ mower.title | escape }}">{{ mower.title | escape }}</option>
                 {%- endfor -%}
                 <option value="Not sure yet — need advice">Not sure yet — need advice</option>
               </select>
@@ -173,7 +161,7 @@
                 class="v-textarea"
                 name="contact[body]"
                 rows="5"
-                placeholder="Terrain, slope, area size, or anything else we should know"
+                placeholder="Tell us your suburb, approximate lawn area and any steep banks or narrow gates."
               >{{ form.body }}</textarea>
             </div>
 
@@ -230,6 +218,7 @@
               {%- endif -%}
             </div>
           </div>
+          <p>Looking for agricultural equipment? <a href="https://agnovaaustralia.com/enquiry/" style="text-decoration:underline">Enquire with AgNova Australia</a>.</p>
         </aside>
       </div>
     </div>
