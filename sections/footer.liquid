@@ -48,8 +48,10 @@
         <a class="site-footer__link" href="/collections/lawn-mower">Compare lawn mowers</a>
         <a class="site-footer__link" href="/products/v600">TerraMow V600</a>
         <a class="site-footer__link" href="/products/v1000">TerraMow V1000</a>
+        <a class="site-footer__link" href="/pages/terramow-x-awd">TerraMow X AWD</a>
         <a class="site-footer__link" href="/products/vesper-s1-4wd-40">Mowrator S1 40° Wide Wheel</a>
         <a class="site-footer__link" href="/products/vesper-s1-4wd-50">Mowrator S1 50° Grip Tread</a>
+        <a class="site-footer__link" href="/products/mowrator-landbeast">Mowrator LandBeast</a>
         <a class="site-footer__link" href="/blogs/news">Mower guides and news</a>
       </div>
 
@@ -149,6 +151,13 @@
 {%- comment -%} 产品页底部由 .vpd-buybar 承担转化，避免两条固定底栏叠在一起 {%- endcomment -%}
 {%- if section.settings.mobile_cta_label != blank and template.name != 'product' and page.handle != 'book-demo' and page.handle != 'thank-you' -%}
   <div class="fixed bottom-0 left-0 right-0 z-40 md:hidden">
+    <style>
+      @media (max-width:767px) {
+        body:has(#zotabox-app .ztb-tab-container) .site-footer + div.fixed.bottom-0 > a {
+          margin-right:66px; padding-inline:12px !important; box-sizing:border-box;
+        }
+      }
+    </style>
     <a
       href="{{ section.settings.mobile_cta_link }}"
       style="display:flex;align-items:center;justify-content:center;background:#111110;color:#f8f7f4;font:600 16px/1.4 Barlow,system-ui,sans-serif;letter-spacing:normal;padding:15px 16px;text-transform:none;"
