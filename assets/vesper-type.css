@@ -149,6 +149,6 @@ body.vesper-theme .v-section--tight {
 /* Sentence-case headings, AU refresh Dec 2026 */
 h1, h2, h3, .v-h1, .v-h2, .v-h3, .v-product__title,
 .v-card__title, .v-collection-card__name, .v-empty__title,
-.vpd-title, .vpd-section-title {
+.vpd-title, .vpd-section-title, .ab-lead__text {
   text-transform: none !important;
 }
