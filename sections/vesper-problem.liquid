@@ -7,7 +7,7 @@
 
     <h2
       class="text-[36px] md:text-[52px] max-w-2xl mb-16 uppercase tracking-tight"
-      style="font-family: &quot;Barlow&quot;, sans-serif; font-weight: 700; line-height: 1.05; color: rgb(17, 17, 16);"
+      style="font-family: &quot;Barlow&quot;, sans-serif; font-weight: 600; line-height: 1.05; color: rgb(17, 17, 16);"
     >{{ section.settings.heading }}</h2>
 
     <div style="border-top: 1px solid rgba(17, 17, 16, 0.1);">
@@ -19,14 +19,14 @@
         >
           <div
             class="mb-2 md:mb-0 uppercase"
-            style="font-family: &quot;Barlow&quot;, sans-serif; font-weight: 700; color: rgb(200, 90, 10); font-size: 13px; letter-spacing: 0.12em; min-width: 32px;"
+            style="font-family: &quot;Barlow&quot;, sans-serif; font-weight: 600; color: rgb(200, 90, 10); font-size: 13px; letter-spacing: 0.12em; min-width: 32px;"
           >
             {%- if forloop.index < 10 -%}0{{ forloop.index }}{%- else -%}{{ forloop.index }}{%- endif -%}
           </div>
 
           <h3
             class="mb-1 md:mb-0 md:mr-4 uppercase tracking-tight"
-            style="font-family: Barlow, sans-serif; font-weight: 700; font-size: 18px; color: rgb(17, 17, 16); min-width: 260px;"
+            style="font-family: Barlow, sans-serif; font-weight: 600; font-size: 18px; color: rgb(17, 17, 16); min-width: 260px;"
           >{{ block.settings.title }}</h3>
 
           <p

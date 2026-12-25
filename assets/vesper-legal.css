@@ -77,7 +77,7 @@
 .v-legal__block h2 {
   margin-bottom: 20px;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--vesper-text);
 }
 
@@ -275,7 +275,7 @@
 /* Make the policy copy, links and contact details legible in either colour scheme. */
 #MainContent .v-legal__main :is(h2,h3) {
   font-family:Barlow,system-ui,sans-serif;
-  font-weight:650;
+  font-weight: 600;
   line-height:1.22;
   letter-spacing:-.01em;
   text-transform:none;

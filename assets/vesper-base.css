@@ -74,7 +74,7 @@ h5,
 h6 {
   font-family: var(--vesper-font-title);
   line-height: 1.3;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0 0 0.5em;
   color: var(--vesper-text);
   overflow-wrap: break-word;
@@ -197,7 +197,7 @@ button {
 .v-eyebrow {
   display: inline-block;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--vesper-primary);
@@ -290,7 +290,7 @@ button {
   padding: 16px 32px;
   min-height: 0;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
   background: linear-gradient(135deg, #1e3d1e, #0f5c2e);
   color: #fff;
   box-shadow: 0 14px 34px rgba(15, 92, 46, 0.22);
@@ -357,7 +357,7 @@ button {
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   background: rgba(46, 125, 50, 0.1);
@@ -579,7 +579,7 @@ button {
   background: var(--vesper-primary);
   color: #fff;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 18px;
   text-align: center;
   box-shadow: 0 2px 4px rgba(46, 125, 50, 0.3);
@@ -1060,7 +1060,7 @@ button {
   margin: 0 0 8px;
   color: var(--vesper-primary);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .v-cart-line__benefit .v-icon {
@@ -1158,7 +1158,7 @@ button {
   padding: 16px 0;
   font-family: var(--vesper-font-title);
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .v-cart-note {

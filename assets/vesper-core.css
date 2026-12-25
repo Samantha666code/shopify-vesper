@@ -162,7 +162,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .v-eyebrow {
   font-family: var(--v-font);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v-orange);
@@ -172,7 +172,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .v-h2,
 .v-h3 {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.01em;
   line-height: 1.02;
@@ -224,7 +224,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .v-rte h2,
 .v-rte h3 {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
 }
 
@@ -268,7 +268,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
   gap: 8px;
   font-family: var(--v-font);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   line-height: 1;
@@ -344,7 +344,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .v-label {
   display: block;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--v-ink-soft);
@@ -451,7 +451,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
   background: var(--v-ink);
   color: var(--v-bg);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 9px;
@@ -463,7 +463,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-card__eyebrow {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--v-orange);
@@ -472,7 +472,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-card__title {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 20px;
   text-transform: uppercase;
   line-height: 1.15;
@@ -481,7 +481,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-price {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 22px;
   letter-spacing: 0.01em;
 }
@@ -498,7 +498,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .v-price--from {
   font-family: var(--v-font);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--v-ink-soft);
@@ -508,7 +508,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-sold-out {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--v-ink-faint);
@@ -567,7 +567,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-product__title {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   text-transform: uppercase;
   font-size: 34px;
   line-height: 1.05;
@@ -715,7 +715,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-cart__name {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 17px;
   text-transform: uppercase;
   line-height: 1.2;
@@ -765,7 +765,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
   margin-top: 12px;
   padding-top: 18px;
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 24px;
   text-transform: uppercase;
   align-items: baseline;
@@ -789,7 +789,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-empty__title {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 28px;
   text-transform: uppercase;
   margin: 0 0 10px;
@@ -929,7 +929,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 
 .v-collection-card__name {
   font-family: var(--v-font-display);
-  font-weight: 700;
+  font-weight: 600;
   font-size: 22px;
   text-transform: uppercase;
   margin: 0;
@@ -1067,7 +1067,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .site-header__actions{display:flex;align-items:center;gap:14px;flex:none}
 .site-icon-btn,.site-header__actions .v-theme-toggle{position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border:1px solid var(--v-line);border-radius:999px;background:transparent;color:var(--v-ink-soft);text-decoration:none;cursor:pointer;transition:color .2s ease,border-color .2s ease}
 .site-icon-btn:hover,.site-header__actions .v-theme-toggle:hover{color:var(--v-ink);border-color:var(--v-line-strong);background:transparent}
-.site-cart-count{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--v-green);color:var(--v-bg);font-family:var(--v-font);font-size:10px;font-weight:800;line-height:17px;text-align:center}
+.site-cart-count{position:absolute;top:-5px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--v-green);color:var(--v-bg);font-family:var(--v-font);font-size:10px;font-weight: 600;line-height:17px;text-align:center}
 .site-header__cta{min-height:38px;padding:10px 18px;border-radius:999px;font-family:var(--v-font);font-size:12px;letter-spacing:.04em;white-space:nowrap}
 .site-header__toggle{display:none}
 .site-mobile{position:fixed;inset:56px 0 auto 0;z-index:49;display:grid;gap:4px;padding:18px 24px 26px;border-bottom:1px solid var(--v-line);background:var(--v-bg);box-shadow:0 18px 50px rgba(20,40,25,.12)}
@@ -1086,7 +1086,7 @@ html:not([data-theme='dark']) .v-theme-toggle__icon--moon,
 .site-footer__socials{display:flex;flex-wrap:wrap;gap:16px}
 .site-footer__social-link{color:rgba(248,247,244,.42);font-family:var(--v-font);font-size:12px;text-decoration:none;transition:color .18s ease}
 .site-footer__social-link:hover{color:#f8f7f4}
-.site-footer__heading{margin:0 0 16px;color:rgba(248,247,244,.36);font-family:var(--v-font);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.site-footer__heading{margin:0 0 16px;color:rgba(248,247,244,.36);font-family:var(--v-font);font-size:10px;font-weight: 600;letter-spacing:.16em;text-transform:uppercase}
 .site-footer__link{display:block;margin:0 0 9px;color:rgba(248,247,244,.58);font-family:var(--v-font);font-size:13px;line-height:1.55;text-decoration:none;transition:color .18s ease}
 .site-footer__link:hover{color:#f8f7f4}
 .site-footer__bottom{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08)}

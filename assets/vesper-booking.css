@@ -171,7 +171,7 @@
   background: var(--vesper-primary);
   color: #fff;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -331,7 +331,7 @@
   background: #eeecea;
   color: #1e3d1e;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .vesper-booking .booking-step-body span {
