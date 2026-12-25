@@ -235,11 +235,11 @@
     {% if request.page_type == 'product' or request.page_type == 'collection' or request.page_type == 'page' or request.page_type == 'article' %}
       <style>
         :is(.vpd-page,.vesper-booking,.vesper-contact,.v-products-cta,.v-mower-guide,.v-article) :is(p,li,td,th,label,input,textarea,select) {
-          font-family:"Work Sans",system-ui,sans-serif;
+          font-family:Barlow,system-ui,sans-serif;
           letter-spacing:normal;
         }
         :is(.vpd-page,.vesper-booking,.vesper-contact,.v-products-cta,.v-mower-guide,.v-article) :is(h1,h2,h3) {
-          font-family:Barlow,"Work Sans",system-ui,sans-serif;
+          font-family:Barlow,system-ui,sans-serif;
           font-weight:650; line-height:1.16; text-transform:none; letter-spacing:-.015em;
           text-wrap:balance;
         }
@@ -266,7 +266,7 @@
 #MainContent > .shopify-section:has(> p) > :is(h1,h2,h3),
 #MainContent .v-page-hero__title,
 #MainContent .vpd-page :is(.vpd-section-title,.vpd-learn-card__title) {
-  font-family: Barlow, "Work Sans", system-ui, sans-serif !important;
+  font-family: Barlow, system-ui, sans-serif !important;
   font-weight: 650; letter-spacing: -.015em !important; line-height: 1.16 !important;
   text-transform: none; text-wrap: balance; overflow-wrap: break-word;
 }
@@ -282,7 +282,7 @@
 #MainContent > .shopify-section:has(> h1) > :is(p,ul,ol),
 #MainContent .v-page-hero__subtitle, #MainContent .vesper-booking .booking-lead,
 #MainContent .vpd-page .vpd-overview__lead {
-  font-family: "Work Sans", system-ui, sans-serif; font-weight: 400; font-size: clamp(1rem,1.3vw,1.125rem);
+  font-family: Barlow, system-ui, sans-serif; font-weight: 400; font-size: clamp(1rem,1.3vw,1.125rem);
   line-height: 1.62; letter-spacing: normal; text-wrap: pretty; overflow-wrap: anywhere; 
 }
 #MainContent > .shopify-section:has(> h1) > :is(p,ul,ol) { margin: 0 0 1.05em; color: inherit; }

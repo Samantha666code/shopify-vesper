@@ -274,7 +274,7 @@
 
 /* Make the policy copy, links and contact details legible in either colour scheme. */
 #MainContent .v-legal__main :is(h2,h3) {
-  font-family:Barlow,"Work Sans",system-ui,sans-serif;
+  font-family:Barlow,system-ui,sans-serif;
   font-weight:650;
   line-height:1.22;
   letter-spacing:-.01em;
@@ -282,7 +282,7 @@
   overflow-wrap:break-word;
 }
 #MainContent .v-legal__main :is(p,li) {
-  font:400 1rem/1.65 "Work Sans",system-ui,sans-serif;
+  font:400 1rem/1.65 Barlow,system-ui,sans-serif;
   letter-spacing:normal;
   overflow-wrap:anywhere;
 }
