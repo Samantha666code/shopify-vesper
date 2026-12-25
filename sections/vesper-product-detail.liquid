@@ -413,6 +413,7 @@
             {%- elsif product.handle == 'mowrator-landbeast' and vpd_variant.available == false -%}
               <div class="vpd-price-section">
                 <span class="vpd-price-current">{{ vpd_variant.price | money }}</span>
+                <span class="vpd-price-gst" style="font-size:14px; font-weight:400; opacity:0.75;">incl. GST</span>
               </div>
               <p style="margin:0 0 1rem">Contact Vesper to check availability and delivery to your postcode.</p>
               <a class="v-btn v-btn--primary v-btn--block v-btn--lg" href="#vpd-quote">Enquire about LandBeast</a>
@@ -430,6 +431,7 @@
                   <span class="vpd-price-compare" data-variant-compare {% unless vpd_variant.compare_at_price > vpd_variant.price %}hidden{% endunless %}>
                     {%- if vpd_variant.compare_at_price > vpd_variant.price -%}{{ vpd_variant.compare_at_price | money }}{%- endif -%}
                   </span>
+                  <span class="vpd-price-gst" style="font-size:14px; font-weight:400; opacity:0.75;">incl. GST</span>
                   <span class="vpd-price-stock{% unless vpd_variant.available %} vpd-price-stock--out{% endunless %}" data-variant-stock>
                     {%- if vpd_variant.available == false -%}Out of stock{%- elsif vpd_variant.inventory_management != blank and vpd_variant.inventory_quantity > 0 -%}In stock{%- else -%}Available to order{%- endif -%}
                   </span>
