@@ -117,7 +117,7 @@
               {%- if v_contact contains '@' -%}
                 <a class="site-footer__link" href="mailto:{{ v_contact | downcase | escape }}">{{ v_contact | downcase | escape }}</a>
               {%- elsif v_contact contains '+61' -%}
-                <a class="site-footer__link" href="tel:{{ v_contact | remove: ' ' | escape }}">{{ v_contact | replace: '448290926', '448 290 926' | escape }}</a>
+                <a class="site-footer__link" href="tel:{{ v_contact | remove: ' ' | escape }}">{{ v_contact | replace: '+61 448290926', '0448 290 926' | escape }}</a>
               {%- else -%}
                 <div class="site-footer__link">{{ v_contact | escape }}</div>
               {%- endif -%}
