@@ -21,7 +21,7 @@
           "settings": {
             "icon": "📞",
             "title": "Phone Support",
-            "value": "+61 448 290 926",
+            "value": "0448 290 926",
             "action_type": "tel",
             "action_value": "+61448290926",
             "action_label": "Call Now"
@@ -32,7 +32,7 @@
           "settings": {
             "icon": "💬",
             "title": "WhatsApp",
-            "value": "+61 448 290 926",
+            "value": "0448 290 926",
             "action_type": "whatsapp",
             "action_value": "61448290926",
             "action_label": "Message on WhatsApp"
