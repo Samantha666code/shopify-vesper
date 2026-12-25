@@ -152,3 +152,7 @@ h1, h2, h3, .v-h1, .v-h2, .v-h3, .v-product__title,
 .vpd-title, .vpd-section-title, .ab-lead__text {
   text-transform: none !important;
 }
+
+strong, b {
+  font-weight: 600;
+}
