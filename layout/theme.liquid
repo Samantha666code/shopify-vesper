@@ -432,6 +432,30 @@ html[data-theme="dark"] #MainContent .vpd-anchor-nav a,html[data-theme="dark"] #
       html[data-theme] body.template-index #demo .demo-form-card input[type=radio],body.template-index #demo .demo-form-card input[type=radio] {color-scheme:only light !important; accent-color:#254221 !important;}
     </style>
 <style id="vesper-tablet-and-enquiry">
+/* The inline demo form uses a fixed dark text colour in Shopify Forms. */
+#MainContent [data-form-root][data-forms-id="forms-root-1208064"] {
+  color-scheme:light;
+  background:#fff;
+  color:#202020;
+  border-radius:18px;
+  width:calc(100% - 32px);
+  max-width:680px;
+  margin-inline:auto;
+  box-sizing:border-box;
+}
+#MainContent [data-forms-id="forms-root-1208064"]:has(> :not(script,style,link)) {
+  padding:clamp(16px,3vw,28px);
+  margin-bottom:40px;
+}
+@media (max-width:1023px) {
+  body:has(.vpd-buybar) #zotabox-app .ztb-tab-container:has(.standard_icon) {
+    width:48px !important;
+    left:auto !important;
+    min-width:0 !important;
+    box-sizing:border-box;
+  }
+}
+#MainContent .vpd-page #vpd-buy { scroll-margin-top:74px; }
 /* Vesper responsive controls, shared by the home and detail templates. */
 @media (min-width:768px) and (max-width:1023px) {
   .site-header .site-header__nav {display:none !important;}

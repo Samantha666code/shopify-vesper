@@ -1,57 +1,52 @@
-{% comment %}
-  This section is used in the list-collections template to render a list of
-  collections.
+{% render 'vesper-page-hero', title: 'Explore the range', subtitle: 'Choose a mower for your block or find equipment for your farm.', breadcrumb: 'Collections' %}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
-{% endcomment %}
-
-<h1>{{ 'collections.title' | t }}</h1>
-
-<div
-  class="collections {{ section.settings.grid_item_width }}"
-  style="--grid-gap: {{ section.settings.grid_gap }}px"
->
-  {% for collection in collections %}
-    <a class="collection-card" href="{{ collection.url }}">
-      {% if collection.featured_image %}
-        {% render 'image',
-          class: 'collection-card__image',
-          image: collection.featured_image,
-          width: 600,
-          height: 600,
-          crop: 'center'
-        %}
-      {% endif %}
-
-      <div class="collection-card__content">
-        <p>{{ collection.title }}</p>
-
-        {% if collection.description %}
-          <p>{{ collection.description | strip_html | truncatewords: 15 }}</p>
+<section class="v-section v-section--tight v-directory" aria-label="Product groups">
+  <div class="v-container">
+    <div class="v-directory__grid {{ section.settings.grid_item_width }}" style="--grid-gap: {{ section.settings.grid_gap | at_least: 16 }}px">
+      {% for collection in collections %}
+        {% if collection.all_products_count == 0 %}{% continue %}{% endif %}
+        <a class="collection-card v-card v-card-hover" href="{{ collection.url }}">
+          {% assign cover = collection.featured_image | default: collection.products.first.featured_image %}
+          {% if cover %}
+            {{ cover | image_url: width: 840 | image_tag: alt: '', loading: 'lazy', widths: '320, 480, 640, 840', sizes: '(max-width: 680px) 92vw, 520px' }}
+          {% endif %}
+          <div class="collection-card__content">
+            {% if collection.handle == 'lawn-mower' %}
+              <h2>Lawn mowers</h2>
+              <p>Compare TerraMow and Mowrator models for backyards, larger blocks and steep banks.</p>
+            {% else %}
+              <h2>{{ collection.title | escape }}</h2>
+              {% if collection.description != blank %}<p>{{ collection.description | strip_html | truncatewords: 22 | escape }}</p>{% endif %}
+            {% endif %}
+          </div>
+        </a>
+      {% endfor %}
+      <a class="collection-card v-card v-card-hover" href="/pages/products-solutions">
+        {% assign farm_image = all_products['af718'].featured_image %}
+        {% if farm_image %}
+          {{ farm_image | image_url: width: 840 | image_tag: alt: '', loading: 'lazy', widths: '320, 480, 640, 840', sizes: '(max-width: 680px) 92vw, 520px' }}
         {% endif %}
-      </div>
-    </a>
-  {% endfor %}
-</div>
+        <div class="collection-card__content">
+          <h2>Farm equipment</h2>
+          <p>Browse steering, guidance and spray control systems for your machinery.</p>
+        </div>
+      </a>
+    </div>
+    <a class="v-btn v-btn--primary" href="{{ routes.all_products_collection_url }}">View all products</a>
+  </div>
+</section>
 
-{% stylesheet %}
-  .collections {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(var(--collection-card-size), 100%), 1fr));
-    gap: var(--grid-gap);
-  }
-  .collections--compact {
-    --collection-card-size: 160px;
-  }
-  .collections--full {
-    --collection-card-size: 280px;
-  }
-  .collection-card {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-{% endstylesheet %}
+{% style %}
+  #MainContent .v-directory .v-directory__grid { display:grid; width:100%; grid-template-columns:repeat(auto-fit,minmax(min(var(--collection-card-size),100%),1fr)); gap:var(--grid-gap); margin-bottom:24px; }
+  #MainContent .v-directory .collections--compact { --collection-card-size:240px; }
+  #MainContent .v-directory .collections--full { --collection-card-size:320px; }
+  #MainContent .v-directory .collection-card { display:flex; flex-direction:column; width:100%; min-width:0; overflow:hidden; color:inherit; text-decoration:none; padding:0; }
+  #MainContent .v-directory .collection-card img { width:100%; height:clamp(165px,25vw,285px); object-fit:contain; background:#fff; padding:10px; box-sizing:border-box; }
+  #MainContent .v-directory .collection-card__content { padding:clamp(18px,2.5vw,30px); }
+  #MainContent .v-directory h2 { font-size:clamp(1.4rem,2.6vw,2rem); font-weight:650; line-height:1.2; letter-spacing:-.015em; text-transform:none; }
+  #MainContent .v-directory p { font-size:1rem; line-height:1.55; margin-top:8px; max-width:52ch; letter-spacing:normal; text-wrap:pretty; }
+  #MainContent .v-directory a:is(:hover,:focus-visible) h2 { text-decoration:underline; text-underline-offset:4px; }
+{% endstyle %}
 
 {% schema %}
 {

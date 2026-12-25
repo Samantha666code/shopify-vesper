@@ -167,22 +167,34 @@
               </div>
 
               <div class="v-field">
-                <label class="v-field__label" for="contact-product">Product Interest</label>
+                <label class="v-field__label" for="contact-product">What can we help with?</label>
                 <select id="contact-product" class="v-select" name="contact[product]">
                   <option value="">Select a mower or enquiry type</option>
                   <optgroup label="Lawn Mower">
-                    <option value="S1 4WD 50° - Remote Control Lawn Mower — 119% Slope (Grip Tread)">Mowrator S1 50° Grip Tread</option>
-                    <option value="S1 4WD 40° - Remote Control Lawn Mower — 85% Slope (Wide Wheel)">Mowrator S1 40° Wide Wheel</option>
-                    <option value="V600 - TerraMow Auto Mower">TerraMow V600</option>
-                    <option value="V1000 - TerraMow Auto Mower">TerraMow V1000</option>
-                  <option value="Mowrator LandBeast Autonomous Lawn Mower">Mowrator LandBeast</option>
-                  <option value="TerraMow X AWD Robotic Lawn Mower">TerraMow X AWD</option>
+                    <option data-enquiry="vesper-s1-4wd-50" value="S1 4WD 50° - Remote Control Lawn Mower — 119% Slope (Grip Tread)">Mowrator S1 50° Grip Tread</option>
+                    <option data-enquiry="vesper-s1-4wd-40" value="S1 4WD 40° - Remote Control Lawn Mower — 85% Slope (Wide Wheel)">Mowrator S1 40° Wide Wheel</option>
+                    <option data-enquiry="v600" value="V600 - TerraMow Auto Mower">TerraMow V600</option>
+                    <option data-enquiry="v1000" value="V1000 - TerraMow Auto Mower">TerraMow V1000</option>
+                  <option data-enquiry="mowrator-landbeast" value="Mowrator LandBeast Autonomous Lawn Mower">Mowrator LandBeast</option>
+                  <option data-enquiry="terramow-x-awd" value="TerraMow X AWD Robotic Lawn Mower">TerraMow X AWD</option>
                   </optgroup>
                   <option value="Mower advice">Help me choose a mower</option>
                   <option value="Service, parts or warranty">Service, parts or warranty</option>
-                  <option value="Return or exchange">Return or exchange</option>
+                  <option data-enquiry="return" value="Return or exchange">Return or exchange</option>
                   <option value="Other enquiry">Other enquiry</option>
                 </select>
+                <script>
+                  (function () {
+                    var field = document.getElementById('contact-product');
+                    if (!field || field.value) return;
+                    var key = new URLSearchParams(window.location.search).get('enquiry');
+                    if (!key) return;
+                    var match = Array.from(field.options).find(function (option) {
+                      return option.dataset.enquiry === key;
+                    });
+                    if (match) field.value = match.value;
+                  })();
+                </script>
                 <small>To send photos, email <a href="mailto:info@vesperrobot.au" style="text-decoration:underline">info@vesperrobot.au</a>. Include your name and mower model so we can match the photos to your enquiry.</small>
                 <small>For agricultural equipment, <a href="https://agnovaaustralia.com/enquiry/" style="text-decoration:underline">contact AgNova Australia</a>.</small>
               </div>

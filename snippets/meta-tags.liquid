@@ -1,6 +1,4 @@
-<meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width,initial-scale=1">
 
 {%- liquid
   assign og_title = page_title | default: shop.name
@@ -56,6 +54,13 @@
   elsif request.page_type == 'blog' and blog.handle == 'news'
     assign og_title = 'Mower Guides and Australian News | Vesper Robot Mowers'
     assign v_meta = 'Read Vesper’s Australian mower guides and product news. Compare automatic and remote control mowing for your lawn, from suburban blocks to steep banks.'
+  elsif request.page_type == 'list-collections'
+    assign og_title = 'Lawn Mowers and Farm Equipment | Vesper Australia'
+    assign v_meta = 'Compare robotic and remote control mowers for Australian lawns, or browse steering, spraying and guidance equipment for your farm.'
+  elsif request.page_type == 'search'
+    assign v_meta = 'Search Vesper for mower models, Australian product guides, spare parts information and help with an order.'
+  elsif request.page_type == 'cart'
+    assign v_meta = 'Review your items and quantities before you check out. Contact Vesper if you need help with your order or delivery.'
   elsif request.page_type == 'collection' and collection.handle == 'all'
     assign og_title = 'Lawn Mowers and Agricultural Equipment | Vesper Australia'
     assign v_meta = 'Browse the Vesper range of TerraMow robot lawn mowers, Mowrator remote control mowers and agricultural equipment. Compare models and contact our team.'
@@ -97,7 +102,7 @@
 {%- if page_image -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="https:{{ page_image | image_url }}"
   >
   <meta
     property="og:image:secure_url"
@@ -155,7 +160,7 @@
   >
 {% endif %}
 
-{%- if request.page_type == 'article' and article.handle == 'news/robot-mower-or-remote-control-mower-for-a-sloping-block' -%}
+{%- if request.page_type == 'article' -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -163,24 +168,41 @@
       "headline": {{ article.title | json }},
       "description": {{ og_description | json }},
       "mainEntityOfPage": {{ canonical_url | json }},
+      {%- if article.image -%}
+      "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+      {%- endif -%}
       "datePublished": {{ article.published_at | date: "%Y-%m-%dT%H:%M:%S%:z" | json }},
       "author": { "@type": "Organization", "name": "Vesper Robot Mowers", "url": {{ shop.url | json }} },
       "publisher": { "@type": "Organization", "name": "Vesper Robot Mowers", "url": {{ shop.url | json }} }
     }
   </script>
-{%- elsif request.page_type == 'product' -%}
-  {%- case product.handle -%}
-    {%- when 'v600', 'v1000', 'vesper-s1-4wd-40', 'vesper-s1-4wd-50' -%}
-      <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          "itemListElement": [
-            {"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | json }}},
-            {"@type":"ListItem","position":2,"name":"Lawn mowers","item":{{ '/collections/lawn-mower' | prepend: shop.url | json }}},
-            {"@type":"ListItem","position":3,"name":{{ product.title | json }},"item":{{ canonical_url | json }}}
-          ]
-        }
-      </script>
-  {%- endcase -%}
+{%- elsif request.page_type == 'product' or request.page_type == 'page' and page.handle == 'terramow-x-awd' -%}
+  {%- liquid
+    assign crumb_label = product.title
+    assign crumb_group = 'All products'
+    assign crumb_path = routes.all_products_collection_url
+    if request.page_type == 'page'
+      assign crumb_label = page.title
+      assign crumb_group = 'Lawn mowers'
+    else
+      case product.handle
+        when 'v600', 'v1000', 'vesper-s1-4wd-40', 'vesper-s1-4wd-50', 'mowrator-landbeast'
+          assign crumb_group = 'Lawn mowers'
+      endcase
+    endif
+    if crumb_group == 'Lawn mowers'
+      assign crumb_path = '/collections/lawn-mower'
+    endif
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":{{ shop.url | json }}},
+        {"@type":"ListItem","position":2,"name":{{ crumb_group | json }},"item":{{ crumb_path | prepend: shop.url | json }}},
+        {"@type":"ListItem","position":3,"name":{{ crumb_label | json }},"item":{{ canonical_url | json }}}
+      ]
+    }
+  </script>
 {%- endif -%}

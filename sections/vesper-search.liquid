@@ -7,7 +7,7 @@
   if search.performed and search.terms != blank
     assign search_subtitle = 'Results for "' | append: search.terms | append: '"'
   else
-    assign search_subtitle = 'Find products, articles and pages across the Vesper AgriTech site.'
+    assign search_subtitle = 'Search for a mower, compare models or find help with an order.'
   endif
 -%}
 
@@ -115,8 +115,8 @@
     {%- else -%}
       <div class="v-search__empty v-card">
         {% render 'vesper-icons', icon: 'search' %}
-        <h2>Search our site</h2>
-        <p>Enter a keyword above to search products, articles and pages.</p>
+        <h2>Looking for a mower?</h2>
+        <p>Try a model name such as V600, S1 or LandBeast. You can also browse the full range.</p>
         <a class="v-btn v-btn--primary" href="{{ routes.all_products_collection_url }}">Browse all products</a>
       </div>
     {%- endif -%}

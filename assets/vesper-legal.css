@@ -271,3 +271,39 @@
     padding: 22px 18px;
   }
 }
+
+/* Make the policy copy, links and contact details legible in either colour scheme. */
+#MainContent .v-legal__main :is(h2,h3) {
+  font-family:Barlow,"Work Sans",system-ui,sans-serif;
+  font-weight:650;
+  line-height:1.22;
+  letter-spacing:-.01em;
+  text-transform:none;
+  overflow-wrap:break-word;
+}
+#MainContent .v-legal__main :is(p,li) {
+  font:400 1rem/1.65 "Work Sans",system-ui,sans-serif;
+  letter-spacing:normal;
+  overflow-wrap:anywhere;
+}
+#MainContent .v-legal__main a:not(.v-btn) {text-decoration:underline;text-underline-offset:.17em;}
+html[data-theme="dark"] #MainContent .v-legal__main {
+  background:#101713 !important;
+  color:#f1f4ee;
+  border-color:#344137;
+}
+html[data-theme="dark"] #MainContent .v-legal__block {border-color:#344137;}
+html[data-theme="dark"] #MainContent .v-legal__main :is(h2,h3,strong) {color:#f1f4ee !important;}
+html[data-theme="dark"] #MainContent .v-legal__main :is(p,li),
+html[data-theme="dark"] #MainContent .v-legal__toc-list a {color:#dbe6d8 !important;}
+html[data-theme="dark"] #MainContent .v-legal__main a:not(.v-btn) {color:#b8ef70 !important;}
+html[data-theme="dark"] #MainContent .v-legal__main :is(.v-legal__contact,.v-legal__alert),
+html[data-theme="dark"] #MainContent .v-legal__toc-list a:is(:hover,:focus-visible) {
+  background:#1b2b21 !important;
+  border-color:#536550;
+}
+html:not([data-theme="dark"]) #MainContent .v-legal__main a:not(.v-btn) {color:#1e5527 !important;}
+@media(max-width:480px) {
+  #MainContent .v-legal__contact {padding:16px;}
+  #MainContent .v-legal__main .v-btn {white-space:normal;max-width:100%;height:auto;min-height:44px;}
+}

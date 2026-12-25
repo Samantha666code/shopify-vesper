@@ -287,7 +287,7 @@
 
           {%- if vpd_code != blank -%}
             <div class="vpd-badges">
-              {% if product.available %}<span class="vpd-stock-badge vpd-stock-badge--in">In stock</span>{% endif %}
+              {% assign vpd_stock_variant = product.selected_or_first_available_variant %}{% if vpd_stock_variant.available %}<span class="vpd-stock-badge vpd-stock-badge--in">{% if vpd_stock_variant.inventory_management != blank and vpd_stock_variant.inventory_quantity > 0 %}In stock{% else %}Available to order{% endif %}</span>{% endif %}
               {%- if vpd_best == 'true' -%}
                 <span class="vpd-stock-badge vpd-stock-badge--best">Best Seller</span>
               {%- endif -%}
@@ -431,7 +431,7 @@
                     {%- if vpd_variant.compare_at_price > vpd_variant.price -%}{{ vpd_variant.compare_at_price | money_with_currency }}{%- endif -%}
                   </span>
                   <span class="vpd-price-stock{% unless vpd_variant.available %} vpd-price-stock--out{% endunless %}" data-variant-stock>
-                    {%- if vpd_variant.available -%}In stock{%- else -%}Out of Stock{%- endif -%}
+                    {%- if vpd_variant.available == false -%}Out of stock{%- elsif vpd_variant.inventory_management != blank and vpd_variant.inventory_quantity > 0 -%}In stock{%- else -%}Available to order{%- endif -%}
                   </span>
                 </div>
 
@@ -604,7 +604,7 @@
             {%- render 'vesper-icons', icon: 'whatsapp' -%}
             <span>Get a quote</span>
           </button>
-          <a class="v-btn v-btn--lg vpd-cta-contact" href="/pages/contact">
+          <a class="v-btn v-btn--lg vpd-cta-contact" href="/pages/contact{% if vpd_category_id == 'lawn-mower' %}?enquiry={{ product.handle }}#contact_form{% endif %}">
             <span>Contact us</span>
           </a>
         </div>
