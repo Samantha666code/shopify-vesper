@@ -93,7 +93,7 @@ blocks/ locales/            主题块与翻译
 ### 字体与尺寸
 
 - 正文：`--v-font: "Barlow", system-ui, sans-serif`
-- 标题：`--v-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif`
+- 标题：`--v-font-display: "Barlow", system-ui, sans-serif`
 - 主题**不加载 webfont**（曾因 Google Fonts 阻塞首屏而移除），Barlow 栈实际回落到系统 UI 字体。新增字体请求前必须先说明性能影响。
 - Header 固定高度 `--v-nav-height: 56px`；非首页正文用 `.v-main` 的 `padding-top` 让出空间。
 

@@ -7,7 +7,7 @@
 
 :root {
   --v-font: "Barlow", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --v-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --v-font-display: "Barlow", system-ui, sans-serif;
   --v-font-weight-regular: 400;
   --v-font-weight-medium: 500;
   --v-font-weight-semibold: 600;

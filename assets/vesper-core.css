@@ -27,7 +27,7 @@
   --v-orange: #c85a0a;
   --v-disabled: #b4b2ad;
   --v-font: "Barlow", system-ui, sans-serif;
-  --v-font-display: "Barlow Condensed", "Barlow", system-ui, sans-serif;
+  --v-font-display: "Barlow", system-ui, sans-serif;
   --v-nav-height: 56px;
 
   /* Light-mode defaults for the shared product/catalogue design tokens. */

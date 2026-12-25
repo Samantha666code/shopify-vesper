@@ -37,7 +37,7 @@
   --glass-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
   --glass-card-radius: 34px;
 
-  --vesper-font-title: var(--v-font-display, "Barlow Condensed", "Barlow", system-ui, sans-serif);
+  --vesper-font-title: var(--v-font-display, "Barlow", system-ui, sans-serif);
   --vesper-font-body: var(--v-font, "Barlow", system-ui, sans-serif);
   --vesper-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
